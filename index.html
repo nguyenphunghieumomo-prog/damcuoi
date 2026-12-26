@@ -697,12 +697,6 @@
     tbody tr:hover {
       background-color: var(--surface-container-low);
     }
-    tr.row-4b {
-      background-color: var(--primary-container);
-    }
-    tr.row-4b:hover {
-      background-color: var(--surface-container);
-    }
     tfoot td {
       font-weight: 700;
       border-top: var(--gilt-rule);
@@ -1800,7 +1794,6 @@
         if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
       });
       if (kpiEl) kpiEl.textContent = formatVND(totals.dot2);
-
     }
 
     /* Full Budget Table & Calculations */
@@ -1902,7 +1895,7 @@
           const idx = appState.budgetItems.findIndex(function(x) { return x.id === item.id; });
           const isFirst = idx === 0;
           const isLast = idx === appState.budgetItems.length - 1;
-          return `<tr class="${item.group === '4B' ? 'row-4b' : ''}">
+          return `<tr>
             <td>
               <div style="display: flex; gap: 2px;">
                 <button type="button" class="btn btn-ghost btn-icon" ${isFirst ? 'disabled' : ''} onclick="moveBudgetItem('${item.id}', -1)" aria-label="Đưa lên" title="Đưa lên">↑</button>
