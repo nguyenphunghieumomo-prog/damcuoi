@@ -1,5 +1,6 @@
 {
   "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 1000,
-  "git.postCommitCommand": "sync"
+  "git.postCommitCommand": "sync",
+  "task.allowAutomaticTasks": "on"
 }
