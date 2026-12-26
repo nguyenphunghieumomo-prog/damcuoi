@@ -499,9 +499,9 @@
     }
     .card-4b-total-box {
       display: grid;
-      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      grid-template-columns: repeat(3, minmax(130px, 1fr));
       gap: var(--space-sm);
-      width: min(100%, 800px);
+      width: min(100%, 660px);
     }
     .cost-total-card {
       padding: var(--space-sm) var(--space-md);
@@ -1127,7 +1127,7 @@
             <span class="label-voice">Tổng hợp chi phí · Tự động cộng tổng</span>
             <h2 class="section-title" data-editable="true" data-field="totalCostTitle">Tổng Chi Phí Cưới Hỏi Hai Đợt</h2>
             <p class="section-desc" data-editable="true" data-field="totalCostDesc">
-              Tổng chi phí gồm toàn kế hoạch, Đợt 1, Đợt 2 và các khoản phát sinh; số liệu tự động cập nhật từ bảng ngân sách bên dưới.
+              Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.
             </p>
           </div>
           <div class="card-4b-total-box">
@@ -1142,10 +1142,6 @@
             <div class="cost-total-card">
               <span class="label-muted">Đợt 2 · Đắk Lắk</span>
               <div class="card-4b-total-amount tabular" id="cost-total-dot2">0 VNĐ</div>
-            </div>
-            <div class="cost-total-card">
-              <span class="label-muted">Phát sinh</span>
-              <div class="card-4b-total-amount tabular" id="cost-total-chung">0 VNĐ</div>
             </div>
           </div>
         </div>
@@ -1424,7 +1420,7 @@
         p2Note2: `Kiểm tra lại kịch bản chương trình, âm thanh MC (5.000.000 VNĐ) và số bàn tiệc chính thức (50.000.000 VNĐ) với sảnh tiệc Buôn Ma Thuột trước ngày cưới 1 tuần.`,
         p2Note3: `Bố trí người phụ trách đón đoàn họ nhà gái tại Cư Kuin và hướng dẫn lộ trình di chuyển ra sảnh tiệc Buôn Ma Thuột buổi trưa.`,
         totalCostTitle: `Tổng Chi Phí Cưới Hỏi Hai Đợt`,
-        totalCostDesc: `Tổng chi phí gồm toàn kế hoạch, Đợt 1, Đợt 2 và các khoản phát sinh; số liệu tự động cập nhật từ bảng ngân sách bên dưới.`
+        totalCostDesc: `Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.`
       },
       traps: [
         `Trầu cau`,
@@ -1792,15 +1788,13 @@
         sum.all += planned;
         if (item.group === 'dot1') sum.dot1 += planned;
         if (item.group === 'dot2' || item.group === '4B') sum.dot2 += planned;
-        if (item.group === 'chung') sum.chung += planned;
         return sum;
-      }, { all: 0, dot1: 0, dot2: 0, chung: 0 });
+      }, { all: 0, dot1: 0, dot2: 0 });
 
       const totalEls = {
         all: document.getElementById('cost-total-all'),
         dot1: document.getElementById('cost-total-dot1'),
-        dot2: document.getElementById('cost-total-dot2'),
-        chung: document.getElementById('cost-total-chung')
+        dot2: document.getElementById('cost-total-dot2')
       };
       Object.keys(totalEls).forEach(function(key) {
         if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
