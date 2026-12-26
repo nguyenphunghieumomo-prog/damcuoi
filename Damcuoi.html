@@ -1765,7 +1765,9 @@
         const key = el.getAttribute('data-field');
         el.setAttribute('contenteditable', 'true');
         el.setAttribute('spellcheck', 'false');
-        if (key && appState.texts[key] !== undefined) {
+        if (key && appState.texts[key] !== undefined &&
+            !(el.isContentEditable && document.activeElement === el) &&
+            el.textContent !== appState.texts[key]) {
           el.textContent = appState.texts[key];
         }
         if (!el.dataset.bound) {
@@ -2466,6 +2468,10 @@
     }
 
     function renderAll() {
+      if (document.activeElement && document.activeElement.isContentEditable) {
+        pendingRemoteRender = true;
+        return;
+      }
       hydrateStaticEditables();
       renderTraps();
       renderBudgetSection();
