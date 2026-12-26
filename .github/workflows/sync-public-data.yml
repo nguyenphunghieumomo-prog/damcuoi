@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/wedding-plan.json; then
+          if [ -f data/wedding-plan.json ] && git diff --quiet -- data/wedding-plan.json; then
             echo 'Public plan data has not changed.'
             exit 0
           fi
