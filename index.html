@@ -1021,7 +1021,7 @@
           </div>
 
           <div class="detail-box">
-            <span class="label-voice">Thành phần đoàn nhà trai (7 người)</span>
+            <span class="label-voice">Thành phần đoàn nhà trai</span>
             <p style="margin: 0; font-weight: 600;" data-editable="true" data-field="p1Delegation">
               Mẹ, Cậu Hai Sành, Dượng, Chị, Chú, Mự và Chú rể Hiếu.
             </p>
@@ -1608,6 +1608,17 @@
       ]
     };
 
+    function registerStaticEditableFields() {
+      const elements = document.querySelectorAll('main :is(h1, h2, h3, h4, p, span, strong, em, li, label, small, figcaption)');
+      let fieldIndex = 0;
+      elements.forEach(function(el) {
+        if (el.closest('button, a, input, select, textarea, [contenteditable="true"], [data-editable="true"], script, style')) return;
+        if (!el.textContent.trim() || el.children.length > 0) return;
+        el.setAttribute('data-editable', 'true');
+        el.setAttribute('data-field', 'customText' + fieldIndex++);
+      });
+    }
+
     const LOCAL_STORAGE_KEY = 'damcuoi-ke-hoach-cuoi-hieu-tuyen-v1';
 
     let appState = cloneData(DEFAULT_STATE);
@@ -1731,6 +1742,7 @@
 
     /* Inline editable text binding */
     function hydrateStaticEditables() {
+      registerStaticEditableFields();
       const els = document.querySelectorAll('[data-editable="true"][data-field]');
       els.forEach(function(el) {
         const key = el.getAttribute('data-field');
