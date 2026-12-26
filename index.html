@@ -499,9 +499,9 @@
     }
     .card-4b-total-box {
       display: grid;
-      grid-template-columns: repeat(3, minmax(130px, 1fr));
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
       gap: var(--space-sm);
-      width: min(100%, 660px);
+      width: min(100%, 800px);
     }
     .cost-total-card {
       padding: var(--space-sm) var(--space-md);
@@ -522,25 +522,6 @@
       color: var(--primary);
       line-height: 1.1;
     }
-    .card-4b-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .item-4b {
-      background-color: var(--surface-container-low);
-      border: var(--gilt-hairline);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .item-4b-amount-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-top: var(--space-xs);
-    }
-
     /* Form Controls */
     .field {
       display: grid;
@@ -1162,11 +1143,11 @@
               <span class="label-muted">Đợt 2 · Đắk Lắk</span>
               <div class="card-4b-total-amount tabular" id="cost-total-dot2">0 VNĐ</div>
             </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Phát sinh</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-chung">0 VNĐ</div>
+            </div>
           </div>
-        </div>
-
-        <div class="card-4b-items" id="card-4b-items-grid">
-          <!-- Rendered by JS from state.budgetItems where group === '4B' -->
         </div>
       </div>
     </section>
@@ -1802,28 +1783,24 @@
       }
     }
 
-    /* Cost totals and wedding-venue cost cards */
+    /* Cost totals */
     function renderSection4B() {
-      const grid = document.getElementById('card-4b-items-grid');
       const kpiEl = document.getElementById('kpi-4b-total');
-      if (!grid) return;
-
-      const items4B = appState.budgetItems.filter(function(item) {
-        return item.group === '4B';
-      });
 
       const totals = appState.budgetItems.reduce(function(sum, item) {
         const planned = Math.max(0, Number(item.planned) || 0);
         sum.all += planned;
         if (item.group === 'dot1') sum.dot1 += planned;
         if (item.group === 'dot2' || item.group === '4B') sum.dot2 += planned;
+        if (item.group === 'chung') sum.chung += planned;
         return sum;
-      }, { all: 0, dot1: 0, dot2: 0 });
+      }, { all: 0, dot1: 0, dot2: 0, chung: 0 });
 
       const totalEls = {
         all: document.getElementById('cost-total-all'),
         dot1: document.getElementById('cost-total-dot1'),
-        dot2: document.getElementById('cost-total-dot2')
+        dot2: document.getElementById('cost-total-dot2'),
+        chung: document.getElementById('cost-total-chung')
       };
       Object.keys(totalEls).forEach(function(key) {
         if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
@@ -2463,27 +2440,6 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-    }
-
-    function renderAll() {
-      if (document.activeElement && document.activeElement.isContentEditable) {
-        pendingRemoteRender = true;
-        return;
-      }
-      hydrateStaticEditables();
-      renderTraps();
-      renderBudgetSection();
-      renderTasks();
-    }
-
-    async function initApp() {
-      let loadedSavedState = null;
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-          loadedSavedState = await window.notebookAppApi.getAppState();
-        }
         if (!loadedSavedState) {
           const localSaved = localStorage.getItem(LOCAL_STORAGE_KEY);
           if (localSaved) loadedSavedState = JSON.parse(localSaved);
