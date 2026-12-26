@@ -1650,6 +1650,32 @@
       return JSON.parse(JSON.stringify(obj));
     }
 
+    function removeLegacySection4BLabels(state) {
+      let changed = false;
+      const stripLabel = function(value) {
+        if (typeof value !== 'string') return value;
+        const cleaned = value.replace(/Mục 4B\s*·\s*/g, '');
+        if (cleaned !== value) changed = true;
+        return cleaned;
+      };
+
+      if (state.texts) {
+        Object.keys(state.texts).forEach(function(key) {
+          state.texts[key] = stripLabel(state.texts[key]);
+        });
+      }
+      ['budgetItems', 'tasks'].forEach(function(collection) {
+        if (Array.isArray(state[collection])) {
+          state[collection].forEach(function(item) {
+            ['name', 'note', 'title'].forEach(function(field) {
+              if (item[field] !== undefined) item[field] = stripLabel(item[field]);
+            });
+          });
+        }
+      });
+      return changed;
+    }
+
     function formatVND(num) {
       const val = Math.round(Number(num) || 0);
       return val.toLocaleString('vi-VN') + ' VNĐ';
@@ -2472,10 +2498,12 @@
 
             applyingRemoteState = true;
             appState = cloneData(remoteState);
+            const migratedLabels = removeLegacySection4BLabels(appState);
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
             renderAll();
             applyingRemoteState = false;
             setSaveStatus('Đã đồng bộ realtime', false);
+            if (migratedLabels) schedulePersist();
           }, function(error) {
             setSaveStatus('Không kết nối được Firebase', false);
             console.error(error);

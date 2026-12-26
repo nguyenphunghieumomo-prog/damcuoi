@@ -1,10 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$watchFiles = @(
-  (Join-Path $repoRoot 'index.html'),
-  (Join-Path $repoRoot 'Đám_cưới.html')
-)
-$lastHashes = @{}
+$watchFiles = @(Get-ChildItem -LiteralPath $repoRoot -Filter '*.html' -File | ForEach-Object { $_.FullName })
 $pendingSince = $null
 $debounceSeconds = 3
 
@@ -19,6 +15,13 @@ function Get-SourceHash {
 
 Write-Host 'Auto-publish is watching the HTML files. Save changes to publish them to GitHub Pages.'
 $lastHash = Get-SourceHash
+Push-Location $repoRoot
+try {
+  & git diff --quiet HEAD -- index.html
+  if ($LASTEXITCODE -ne 0) { $pendingSince = Get-Date }
+} finally {
+  Pop-Location
+}
 
 while ($true) {
   Start-Sleep -Seconds 2
@@ -36,13 +39,21 @@ while ($true) {
 
   Push-Location $repoRoot
   try {
-    & git add -- index.html 'Đám_cưới.html'
+    $latestHtml = Get-ChildItem -LiteralPath $repoRoot -Filter '*.html' -File |
+      Sort-Object LastWriteTimeUtc -Descending |
+      Select-Object -First 1
+    $indexPath = Join-Path $repoRoot 'index.html'
+    if ($latestHtml -and $latestHtml.Name -ne 'index.html') {
+      Copy-Item -LiteralPath $latestHtml.FullName -Destination $indexPath -Force
+    }
+
+    & git add -- index.html
     if ($LASTEXITCODE -ne 0) { throw 'git add failed' }
 
-    & git diff --cached --quiet -- index.html 'Đám_cưới.html'
+    & git diff --cached --quiet -- index.html
     if ($LASTEXITCODE -eq 0) { continue }
 
-    & git commit -m 'Auto-publish saved website changes' -- index.html 'Đám_cưới.html'
+    & git commit -m 'Auto-publish saved website changes' -- index.html
     if ($LASTEXITCODE -ne 0) { throw 'git commit failed; check Git identity or repository status' }
 
     & git pull --rebase origin main
