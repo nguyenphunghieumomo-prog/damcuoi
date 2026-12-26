@@ -1807,26 +1807,6 @@
       });
       if (kpiEl) kpiEl.textContent = formatVND(totals.dot2);
 
-      if (items4B.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="margin: 0;">Chưa có hạng mục chi phí tiệc tại BMT. Bạn có thể thêm ở bảng ngân sách bên dưới.</p>
-        </div>`;
-        return;
-      }
-
-      grid.innerHTML = items4B.map(function(item) {
-        return `<div class="item-4b">
-          <div style="display: flex; justify-content: space-between; align-items: start; gap: var(--space-xs);">
-            <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'name', this.textContent)">${escapeHTML(item.name)}</strong>
-            <button type="button" class="status-badge ${statusClass(item.status)}" onclick="cycleBudgetStatus('${item.id}')" title="Nhấn để đổi trạng thái">${statusText(item.status)}</button>
-          </div>
-          <div style="font-size: 0.88rem; color: var(--on-surface-variant);" data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'note', this.textContent)">${escapeHTML(item.note)}</div>
-          <div class="item-4b-amount-row">
-            <label for="b4-amt-${item.id}" class="label-muted" style="flex-shrink: 0;">Chi phí:</label>
-            <input type="number" id="b4-amt-${item.id}" class="input-inline input-num" min="0" step="500000" value="${Number(item.planned) || 0}" onchange="updateBudgetAmount('${item.id}', 'planned', this.value)">
-          </div>
-        </div>`;
-      }).join('');
     }
 
     /* Full Budget Table & Calculations */
