@@ -1,6 +1,11 @@
 name: Sync public wedding plan data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '.github/workflows/sync-public-data.yml'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
