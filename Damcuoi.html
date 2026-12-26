@@ -499,9 +499,9 @@
     }
     .card-4b-total-box {
       display: grid;
-      grid-template-columns: repeat(3, minmax(130px, 1fr));
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
       gap: var(--space-sm);
-      width: min(100%, 660px);
+      width: min(100%, 800px);
     }
     .cost-total-card {
       padding: var(--space-sm) var(--space-md);
@@ -522,25 +522,6 @@
       color: var(--primary);
       line-height: 1.1;
     }
-    .card-4b-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .item-4b {
-      background-color: var(--surface-container-low);
-      border: var(--gilt-hairline);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .item-4b-amount-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-top: var(--space-xs);
-    }
-
     /* Form Controls */
     .field {
       display: grid;
@@ -1146,7 +1127,7 @@
             <span class="label-voice">Tổng hợp chi phí · Tự động cộng tổng</span>
             <h2 class="section-title" data-editable="true" data-field="totalCostTitle">Tổng Chi Phí Cưới Hỏi Hai Đợt</h2>
             <p class="section-desc" data-editable="true" data-field="totalCostDesc">
-              Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.
+              Tổng chi phí gồm toàn kế hoạch, Đợt 1, Đợt 2 và các khoản phát sinh; số liệu tự động cập nhật từ bảng ngân sách bên dưới.
             </p>
           </div>
           <div class="card-4b-total-box">
@@ -1162,11 +1143,11 @@
               <span class="label-muted">Đợt 2 · Đắk Lắk</span>
               <div class="card-4b-total-amount tabular" id="cost-total-dot2">0 VNĐ</div>
             </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Phát sinh</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-chung">0 VNĐ</div>
+            </div>
           </div>
-        </div>
-
-        <div class="card-4b-items" id="card-4b-items-grid">
-          <!-- Rendered by JS from state.budgetItems where group === '4B' -->
         </div>
       </div>
     </section>
@@ -1443,7 +1424,7 @@
         p2Note2: `Kiểm tra lại kịch bản chương trình, âm thanh MC (5.000.000 VNĐ) và số bàn tiệc chính thức (50.000.000 VNĐ) với sảnh tiệc Buôn Ma Thuột trước ngày cưới 1 tuần.`,
         p2Note3: `Bố trí người phụ trách đón đoàn họ nhà gái tại Cư Kuin và hướng dẫn lộ trình di chuyển ra sảnh tiệc Buôn Ma Thuột buổi trưa.`,
         totalCostTitle: `Tổng Chi Phí Cưới Hỏi Hai Đợt`,
-        totalCostDesc: `Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.`
+        totalCostDesc: `Tổng chi phí gồm toàn kế hoạch, Đợt 1, Đợt 2 và các khoản phát sinh; số liệu tự động cập nhật từ bảng ngân sách bên dưới.`
       },
       traps: [
         `Trầu cau`,
@@ -1802,54 +1783,29 @@
       }
     }
 
-    /* Cost totals and wedding-venue cost cards */
+    /* Cost totals */
     function renderSection4B() {
-      const grid = document.getElementById('card-4b-items-grid');
       const kpiEl = document.getElementById('kpi-4b-total');
-      if (!grid) return;
-
-      const items4B = appState.budgetItems.filter(function(item) {
-        return item.group === '4B';
-      });
 
       const totals = appState.budgetItems.reduce(function(sum, item) {
         const planned = Math.max(0, Number(item.planned) || 0);
         sum.all += planned;
         if (item.group === 'dot1') sum.dot1 += planned;
         if (item.group === 'dot2' || item.group === '4B') sum.dot2 += planned;
+        if (item.group === 'chung') sum.chung += planned;
         return sum;
-      }, { all: 0, dot1: 0, dot2: 0 });
+      }, { all: 0, dot1: 0, dot2: 0, chung: 0 });
 
       const totalEls = {
         all: document.getElementById('cost-total-all'),
         dot1: document.getElementById('cost-total-dot1'),
-        dot2: document.getElementById('cost-total-dot2')
+        dot2: document.getElementById('cost-total-dot2'),
+        chung: document.getElementById('cost-total-chung')
       };
       Object.keys(totalEls).forEach(function(key) {
         if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
       });
       if (kpiEl) kpiEl.textContent = formatVND(totals.dot2);
-
-      if (items4B.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="margin: 0;">Chưa có hạng mục chi phí tiệc tại BMT. Bạn có thể thêm ở bảng ngân sách bên dưới.</p>
-        </div>`;
-        return;
-      }
-
-      grid.innerHTML = items4B.map(function(item) {
-        return `<div class="item-4b">
-          <div style="display: flex; justify-content: space-between; align-items: start; gap: var(--space-xs);">
-            <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'name', this.textContent)">${escapeHTML(item.name)}</strong>
-            <button type="button" class="status-badge ${statusClass(item.status)}" onclick="cycleBudgetStatus('${item.id}')" title="Nhấn để đổi trạng thái">${statusText(item.status)}</button>
-          </div>
-          <div style="font-size: 0.88rem; color: var(--on-surface-variant);" data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'note', this.textContent)">${escapeHTML(item.note)}</div>
-          <div class="item-4b-amount-row">
-            <label for="b4-amt-${item.id}" class="label-muted" style="flex-shrink: 0;">Chi phí:</label>
-            <input type="number" id="b4-amt-${item.id}" class="input-inline input-num" min="0" step="500000" value="${Number(item.planned) || 0}" onchange="updateBudgetAmount('${item.id}', 'planned', this.value)">
-          </div>
-        </div>`;
-      }).join('');
     }
 
     /* Full Budget Table & Calculations */
