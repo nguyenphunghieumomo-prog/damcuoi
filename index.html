@@ -478,7 +478,7 @@
       flex-shrink: 0;
     }
 
-    /* Dedicated Section 4B Highlight Card */
+    /* Wedding cost totals and budget highlight card */
     .card-4b {
       background-color: var(--surface-container);
       border-top: 3px solid var(--primary);
@@ -498,7 +498,22 @@
       border-bottom: var(--gilt-rule);
     }
     .card-4b-total-box {
-      text-align: right;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(130px, 1fr));
+      gap: var(--space-sm);
+      width: min(100%, 660px);
+    }
+    .cost-total-card {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+    }
+    .cost-total-card .label-muted {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    @media (max-width: 640px) {
+      .card-4b-total-box { grid-template-columns: 1fr; }
     }
     .card-4b-total-amount {
       font-family: var(--font-headline);
@@ -948,7 +963,7 @@
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-link" href="#hai-dot">Lịch trình 2 đợt</a>
         <span class="nav-sep" aria-hidden="true">·</span>
-        <a class="nav-link" href="#muc-4b">Mục 4B · Buôn Ma Thuột</a>
+        <a class="nav-link" href="#tong-chi-phi">Tổng chi phí</a>
         <span class="nav-sep" aria-hidden="true">·</span>
         <a class="nav-link" href="#ngan-sach">Bảng dự toán ngân sách</a>
         <span class="nav-sep" aria-hidden="true">·</span>
@@ -985,9 +1000,9 @@
         <span class="kpi-caption" data-editable="true" data-field="kpiSub2">16/01/2027 Âm lịch (ra Tết) · Cư Kuin &amp; BMT</span>
       </div>
       <div class="kpi-cell">
-        <span class="label-voice">Tổng Mục 4B · Buôn Ma Thuột</span>
-        <div class="kpi-value accent tabular" id="kpi-4b-total">73.000.000 VNĐ</div>
-        <span class="kpi-caption">4 hạng mục Tiệc Thành Hôn đã chốt</span>
+        <span class="label-voice">Tổng chi phí Đợt 2</span>
+        <div class="kpi-value accent tabular" id="kpi-4b-total">0 VNĐ</div>
+        <span class="kpi-caption">Tiệc BMT &amp; lễ gia tiên Cư Kuin</span>
       </div>
       <div class="kpi-cell">
         <span class="label-voice">Tổng Ngân Sách &amp; Tiến Độ</span>
@@ -1123,21 +1138,30 @@
       </div>
     </section>
 
-    <!-- SECTION II: DEDICATED SECTION 4B CARD -->
-    <section id="muc-4b" class="section-block">
+    <!-- SECTION II: WEDDING COST TOTALS -->
+    <section id="tong-chi-phi" class="section-block">
       <div class="card-4b">
         <div class="card-4b-head">
           <div>
-            <span class="label-voice">Thẻ Chi Phí Riêng · Tự Động Cộng Tổng</span>
-            <h2 class="section-title" data-editable="true" data-field="sec4bTitle">Mục 4B: Tiệc Thành Hôn Nhà Hàng Buôn Ma Thuột (Đợt 2)</h2>
-            <p class="section-desc" data-editable="true" data-field="sec4bDesc">
-              Tổng hợp trực tiếp 4 hạng mục chi phí trọng tâm của Tiệc Thành Hôn tại TP. Buôn Ma Thuột và xe nhà gái đợt hai. Chỉnh sửa số tiền ở đây sẽ tự động cập nhật cả tổng Mục 4B và bảng ngân sách chung.
+            <span class="label-voice">Tổng hợp chi phí · Tự động cộng tổng</span>
+            <h2 class="section-title" data-editable="true" data-field="totalCostTitle">Tổng Chi Phí Cưới Hỏi Hai Đợt</h2>
+            <p class="section-desc" data-editable="true" data-field="totalCostDesc">
+              Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.
             </p>
           </div>
           <div class="card-4b-total-box">
-            <span class="label-muted">Tổng Chi Phí Mục 4B</span>
-            <div class="card-4b-total-amount tabular" id="card-4b-total">73.000.000 VNĐ</div>
-            <span style="font-size: 0.88rem; color: var(--on-surface-variant);" id="card-4b-breakdown-text">10tr + 8tr + 50tr + 5tr = 73tr</span>
+            <div class="cost-total-card">
+              <span class="label-muted">Toàn kế hoạch</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-all">0 VNĐ</div>
+            </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Đợt 1 · Đồng Tháp</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-dot1">0 VNĐ</div>
+            </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Đợt 2 · Đắk Lắk</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-dot2">0 VNĐ</div>
+            </div>
           </div>
         </div>
 
@@ -1187,7 +1211,7 @@
         </div>
         <div class="alloc-legend" style="margin-top: var(--space-xs);">
           <span><span class="legend-dot" style="background-color: var(--data-1);"></span>Đợt 1 · Đồng Tháp (<strong id="leg-dot1" class="tabular">0 ₫</strong>)</span>
-          <span><span class="legend-dot" style="background-color: var(--data-3);"></span>Mục 4B · Buôn Ma Thuột (<strong id="leg-4b" class="tabular">0 ₫</strong>)</span>
+          <span><span class="legend-dot" style="background-color: var(--data-3);"></span>Đợt 2 · Tiệc BMT (<strong id="leg-4b" class="tabular">0 ₫</strong>)</span>
           <span><span class="legend-dot" style="background-color: var(--data-2);"></span>Đợt 2 · Gia tiên Cư Kuin (<strong id="leg-dot2" class="tabular">0 ₫</strong>)</span>
           <span><span class="legend-dot" style="background-color: var(--data-4);"></span>Chuẩn bị chung &amp; Phát sinh (<strong id="leg-chung" class="tabular">0 ₫</strong>)</span>
         </div>
@@ -1197,7 +1221,7 @@
         <div class="filter-pills" role="group" aria-label="Lọc bảng ngân sách theo nhóm">
           <button type="button" class="pill-btn active" data-bfilter="all" onclick="setBudgetFilter('all')">Tất cả</button>
           <button type="button" class="pill-btn" data-bfilter="dot1" onclick="setBudgetFilter('dot1')">Đợt 1 · Đồng Tháp</button>
-          <button type="button" class="pill-btn" data-bfilter="4B" onclick="setBudgetFilter('4B')">Mục 4B · BMT</button>
+          <button type="button" class="pill-btn" data-bfilter="4B" onclick="setBudgetFilter('4B')">Đợt 2 · Tiệc BMT</button>
           <button type="button" class="pill-btn" data-bfilter="dot2" onclick="setBudgetFilter('dot2')">Đợt 2 · Cư Kuin</button>
           <button type="button" class="pill-btn" data-bfilter="chung" onclick="setBudgetFilter('chung')">Chuẩn bị chung</button>
         </div>
@@ -1227,7 +1251,7 @@
               <td class="num tabular" id="tfoot-planned">0 ₫</td>
               <td class="num tabular" id="tfoot-paid">0 ₫</td>
               <td class="num tabular" id="tfoot-rem">0 ₫</td>
-              <td colspan="3" id="tfoot-note" style="font-weight: 400; font-style: italic;">Bao gồm đồng bộ Mục 4B</td>
+              <td colspan="3" id="tfoot-note" style="font-weight: 400; font-style: italic;">Tổng hợp toàn bộ nhóm chi phí</td>
             </tr>
           </tfoot>
         </table>
@@ -1243,7 +1267,7 @@
           <label for="new-b-group">Thuộc nhóm</label>
           <select id="new-b-group" class="select-ctrl">
             <option value="dot1">Đợt 1 · Đồng Tháp</option>
-            <option value="4B">Mục 4B · Buôn Ma Thuột</option>
+              <option value="4B">Đợt 2 · Tiệc BMT</option>
             <option value="dot2">Đợt 2 · Cư Kuin</option>
             <option value="chung">Chuẩn bị chung</option>
           </select>
@@ -1417,8 +1441,8 @@
         p2Note1: `Chốt sớm hợp đồng xe đoàn nhà gái (8.000.000 VNĐ) vì thời điểm mùng 16 tháng Giêng sau Tết vẫn đông khách liên tỉnh.`,
         p2Note2: `Kiểm tra lại kịch bản chương trình, âm thanh MC (5.000.000 VNĐ) và số bàn tiệc chính thức (50.000.000 VNĐ) với sảnh tiệc Buôn Ma Thuột trước ngày cưới 1 tuần.`,
         p2Note3: `Bố trí người phụ trách đón đoàn họ nhà gái tại Cư Kuin và hướng dẫn lộ trình di chuyển ra sảnh tiệc Buôn Ma Thuột buổi trưa.`,
-        sec4bTitle: `Mục 4B: Tiệc Thành Hôn Nhà Hàng Buôn Ma Thuột (Đợt 2)`,
-        sec4bDesc: `Tổng hợp trực tiếp 4 hạng mục chi phí trọng tâm của Tiệc Thành Hôn tại TP. Buôn Ma Thuột và xe nhà gái đợt hai. Chỉnh sửa số tiền ở đây sẽ tự động cập nhật cả tổng Mục 4B và bảng ngân sách chung.`
+        totalCostTitle: `Tổng Chi Phí Cưới Hỏi Hai Đợt`,
+        totalCostDesc: `Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.`
       },
       traps: [
         `Trầu cau`,
@@ -1437,7 +1461,7 @@
           planned: 0,
           paid: 10000000,
           status: `todo`,
-          note: `Mục 4B · Giữ sảnh Tiệc Thành Hôn TP. Buôn Ma Thuột`
+          note: `Giữ sảnh Tiệc Thành Hôn TP. Buôn Ma Thuột`
         },
         {
           id: `b_4b_2`,
@@ -1455,7 +1479,7 @@
           planned: 0,
           paid: 0,
           status: `todo`,
-          note: `Mục 4B · Tiệc Thành Hôn trưa 21/02/2027 tại BMT`
+          note: `Tiệc Thành Hôn trưa 21/02/2027 tại BMT`
         },
         {
           id: `b_4b_4`,
@@ -1464,7 +1488,7 @@
           planned: 0,
           paid: 0,
           status: `todo`,
-          note: `Mục 4B · Hệ thống âm thanh sân khấu & MC dẫn lễ`
+          note: `Hệ thống âm thanh sân khấu & MC dẫn lễ`
         },
         {
           id: `b_1_1`,
@@ -1591,7 +1615,7 @@
         },
         {
           id: `t_11`, title: `Đặt cọc sảnh tiệc nhà hàng TP. Buôn Ma Thuột (10 triệu)`, phase: `dot2`, owner: `Chú rể Hiếu & Gia đình`, due: `Sớm trước Tết`, status: `todo`,
-          note: `Hạng mục Mục 4B · Giữ sảnh tiệc trưa 16/01 ÂL (21/02/2027 DL)`
+          note: `Hạng mục giữ sảnh tiệc trưa 16/01 ÂL (21/02/2027 DL)`
         },
         {
           id: `t_12`, title: `Thuê xe hợp đồng đón họ nhà gái đợt hai từ Đồng Tháp (8 triệu)`, phase: `dot2`, owner: `Nhà gái`, due: `Trước Tết / Đầu tháng Giêng`, status: `todo`,
@@ -1646,7 +1670,7 @@
 
     function groupLabel(group) {
       if (group === 'dot1') return 'Đợt 1 · Đồng Tháp';
-      if (group === '4B') return 'Mục 4B · BMT';
+      if (group === '4B') return 'Đợt 2 · Tiệc BMT';
       if (group === 'dot2') return 'Đợt 2 · Cư Kuin';
       return 'Chuẩn bị chung';
     }
@@ -1749,39 +1773,37 @@
       }
     }
 
-    /* Section 4B Dedicated Card */
+    /* Cost totals and wedding-venue cost cards */
     function renderSection4B() {
       const grid = document.getElementById('card-4b-items-grid');
-      const totalEl = document.getElementById('card-4b-total');
       const kpiEl = document.getElementById('kpi-4b-total');
-      const breakEl = document.getElementById('card-4b-breakdown-text');
       if (!grid) return;
 
       const items4B = appState.budgetItems.filter(function(item) {
         return item.group === '4B';
       });
 
-      let sum4B = 0;
-      const parts = [];
-      items4B.forEach(function(item) {
-        const val = Number(item.planned) || 0;
-        sum4B += val;
-        const millions = val / 1000000;
-        parts.push((Number.isInteger(millions) ? millions : millions.toFixed(1)) + 'tr');
-      });
+      const totals = appState.budgetItems.reduce(function(sum, item) {
+        const planned = Math.max(0, Number(item.planned) || 0);
+        sum.all += planned;
+        if (item.group === 'dot1') sum.dot1 += planned;
+        if (item.group === 'dot2' || item.group === '4B') sum.dot2 += planned;
+        return sum;
+      }, { all: 0, dot1: 0, dot2: 0 });
 
-      if (totalEl) totalEl.textContent = formatVND(sum4B);
-      if (kpiEl) kpiEl.textContent = formatVND(sum4B);
-      if (breakEl) {
-        const sumM = sum4B / 1000000;
-        breakEl.textContent = parts.length
-          ? `${parts.join(' + ')} = ${Number.isInteger(sumM) ? sumM : sumM.toFixed(1)}tr`
-          : 'Chưa có hạng mục trong Mục 4B';
-      }
+      const totalEls = {
+        all: document.getElementById('cost-total-all'),
+        dot1: document.getElementById('cost-total-dot1'),
+        dot2: document.getElementById('cost-total-dot2')
+      };
+      Object.keys(totalEls).forEach(function(key) {
+        if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
+      });
+      if (kpiEl) kpiEl.textContent = formatVND(totals.dot2);
 
       if (items4B.length === 0) {
         grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
-          <p style="margin: 0;">Chưa có hạng mục nào thuộc Mục 4B. Bạn có thể thêm ở bảng ngân sách bên dưới.</p>
+          <p style="margin: 0;">Chưa có hạng mục chi phí tiệc tại BMT. Bạn có thể thêm ở bảng ngân sách bên dưới.</p>
         </div>`;
         return;
       }
@@ -1909,7 +1931,7 @@
             <td>
               <select class="select-ctrl" style="min-height: 36px; padding: 2px var(--space-md) 2px var(--space-xs);" aria-label="Nhóm chi phí" onchange="updateBudgetGroup('${item.id}', this.value)">
                 <option value="dot1" ${item.group === 'dot1' ? 'selected' : ''}>Đợt 1 · Đồng Tháp</option>
-                <option value="4B" ${item.group === '4B' ? 'selected' : ''}>Mục 4B · BMT</option>
+                <option value="4B" ${item.group === '4B' ? 'selected' : ''}>Đợt 2 · Tiệc BMT</option>
                 <option value="dot2" ${item.group === 'dot2' ? 'selected' : ''}>Đợt 2 · Cư Kuin</option>
                 <option value="chung" ${item.group === 'chung' ? 'selected' : ''}>Chuẩn bị chung</option>
               </select>
@@ -2377,15 +2399,18 @@
       lines.push('Buổi trưa: ' + appState.texts.p2Noon);
       lines.push('');
       lines.push('=== CHI PHÍ NGÂN SÁCH ===');
-      let sum4B = 0;
       let totalAll = 0;
+      let totalDot1 = 0;
+      let totalDot2 = 0;
       appState.budgetItems.forEach(function(b) {
         const p = Number(b.planned) || 0;
         totalAll += p;
-        if (b.group === '4B') sum4B += p;
+        if (b.group === 'dot1') totalDot1 += p;
+        if (b.group === 'dot2' || b.group === '4B') totalDot2 += p;
         lines.push(`- [${groupLabel(b.group)}] ${b.name}: Dự kiến ${formatVND(p)} | Đã chi ${formatVND(b.paid)} | ${statusText(b.status)} (${b.note})`);
       });
-      lines.push('Tổng Mục 4B: ' + formatVND(sum4B));
+      lines.push('Tổng Đợt 1: ' + formatVND(totalDot1));
+      lines.push('Tổng Đợt 2: ' + formatVND(totalDot2));
       lines.push('Tổng toàn kế hoạch: ' + formatVND(totalAll));
       lines.push('');
       lines.push('=== DANH SÁCH CÔNG VIỆC ===');

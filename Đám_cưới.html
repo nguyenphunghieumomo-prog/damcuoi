@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sonnet">
+  <title>Kế Hoạch Cưới Hỏi Hai Đợt — Chú Rể Hiếu &amp; Cô Dâu Tuyền</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sonnet ivory palette) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules (antique gold - rules and frames only) */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Semantic colors */
+      --positive: #2f4a3a;
+      --positive-container: #e3ece5;
+      --warning: #7c4f12;
+      --warning-container: #f4e6cc;
+      --neutral-container: #ebe3d0;
+      --focus: #6b1424;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #8c6623;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Fonts: Times New Roman primary with Vietnamese-ready classical serif fallback */
+      --font-headline: 'Times New Roman', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Times New Roman', 'Crimson Pro', Times, serif;
+      --font-label: 'Times New Roman', 'Cormorant Garamond', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-hairline: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+      --edit-glow: 0 1px 0 0 var(--outline);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography & Labels */
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .label-muted {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Masthead (Only Gilt Double Frame in the view) */
+    .masthead {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl) var(--space-lg);
+      background-color: var(--surface-container-low);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .masthead-kicker {
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .masthead-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+    .masthead-subtitle {
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+      border-top: var(--gilt-hairline);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      border-bottom-color: var(--outline);
+      color: var(--on-primary-container);
+    }
+    .nav-sep {
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Direct inline editable areas */
+    [data-editable="true"] {
+      border-bottom: 1px dashed var(--outline-variant);
+      padding: 1px 3px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      cursor: text;
+    }
+    [data-editable="true"]:hover {
+      background-color: var(--surface-container);
+      border-bottom-color: var(--outline);
+    }
+    [data-editable="true"]:focus {
+      outline: none;
+      background-color: var(--surface-container-low);
+      box-shadow: var(--focus-ring);
+      border-bottom-color: var(--primary);
+    }
+    .edit-hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .save-status {
+      font-weight: 700;
+      color: var(--positive);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-danger {
+      background-color: transparent;
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger:hover {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+    }
+    .btn-icon {
+      min-width: 36px;
+      min-height: 36px;
+      padding: var(--space-xs);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Key figure strip held between gilt hairlines */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+    }
+    .kpi-cell {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      padding-inline: var(--space-sm);
+      border-left: var(--gilt-hairline);
+    }
+    .kpi-cell:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.85rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .kpi-value.accent {
+      color: var(--primary);
+    }
+    .kpi-caption {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--gilt-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Two-Phase Event Cards */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .phase-panel {
+      background-color: var(--surface-container-low);
+      border-top: 3px solid var(--primary);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .phase-panel.phase-two {
+      border-top-color: var(--secondary);
+    }
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--gilt-hairline);
+    }
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .phase-badge.oxblood {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .phase-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .meta-item {
+      display: grid;
+      gap: 2px;
+    }
+    .meta-val {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .detail-box {
+      padding: var(--space-md);
+      background-color: var(--background);
+      border-left: 2px solid var(--outline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .detail-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .trap-item {
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .trap-num {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Wedding cost totals and budget highlight card */
+    .card-4b {
+      background-color: var(--surface-container);
+      border-top: 3px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      border-inline: var(--gilt-hairline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .card-4b-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--gilt-rule);
+    }
+    .card-4b-total-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(130px, 1fr));
+      gap: var(--space-sm);
+      width: min(100%, 660px);
+    }
+    .cost-total-card {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+    }
+    .cost-total-card .label-muted {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    @media (max-width: 640px) {
+      .card-4b-total-box { grid-template-columns: 1fr; }
+    }
+    .card-4b-total-amount {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.1rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .card-4b-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .item-4b {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .item-4b-amount-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Form Controls */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: end;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--on-surface-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-ctrl {
+      padding-right: var(--space-lg);
+    }
+    .input-ctrl:focus, .select-ctrl:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      background-color: var(--background);
+    }
+    .input-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+    }
+    .input-inline {
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+      width: 100%;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom-color: var(--on-surface-variant);
+    }
+    .input-inline:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Budget Allocation Bar */
+    .budget-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+    }
+    .alloc-track {
+      height: 14px;
+      width: 100%;
+      background-color: var(--surface-container-high);
+      display: flex;
+      overflow: hidden;
+      border: var(--gilt-hairline);
+    }
+    .alloc-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .alloc-seg.seg-1 { background-color: var(--data-1); }
+    .alloc-seg.seg-2 { background-color: var(--data-3); }
+    .alloc-seg.seg-3 { background-color: var(--data-2); }
+    .alloc-seg.seg-4 { background-color: var(--data-4); }
+    .alloc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Filter & Add Form Rows */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .pill-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+    }
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+    }
+
+    /* Tables (No vertical lines, gilt hairlines) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--gilt-rule);
+      background-color: var(--surface-container);
+    }
+    th.num, td.num {
+      text-align: right;
+    }
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--gilt-hairline);
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    tr.row-4b {
+      background-color: var(--primary-container);
+    }
+    tr.row-4b:hover {
+      background-color: var(--surface-container);
+    }
+    tfoot td {
+      font-weight: 700;
+      border-top: var(--gilt-rule);
+      border-bottom: none;
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-sm);
+    }
+
+    /* Status Badges & Controls */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .status-done {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .status-doing {
+      background-color: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .status-todo {
+      background-color: var(--neutral-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    /* Task Board & Drag-and-Drop */
+    .progress-bar-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-track {
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border: var(--gilt-hairline);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .task-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .task-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-hairline);
+      border-left: 3px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .task-row[data-status="done"] {
+      border-left-color: var(--positive);
+      background-color: var(--background);
+    }
+    .task-row[data-status="doing"] {
+      border-left-color: var(--warning);
+    }
+    .task-row[data-status="done"] .task-title-text {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .task-row.dragging {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+    .task-row.drag-over {
+      border-top: 2px solid var(--primary);
+      background-color: var(--primary-container);
+    }
+    .task-controls-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .drag-handle {
+      cursor: grab;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      user-select: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .task-main {
+      display: grid;
+      gap: 4px;
+    }
+    .task-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .task-title-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+    }
+    .task-phase-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+    }
+    .task-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .task-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      justify-content: flex-end;
+    }
+
+    .inline-msg {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      color: var(--error);
+      font-weight: 700;
+    }
+    .inline-msg.ok {
+      color: var(--positive);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      border: var(--gilt-hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    footer {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 760px) {
+      .task-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .task-controls-right {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .kpi-cell {
+        border-left: none;
+        padding-left: 0;
+        border-top: var(--gilt-hairline);
+        padding-top: var(--space-sm);
+      }
+      .kpi-cell:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+      .card-4b-total-box {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-kicker" data-editable="true" data-field="kicker">ĐẮK LẮK — ĐỒNG THÁP · SỔ TAY KẾ HOẠCH CƯỚI HỎI HAI ĐỢT</div>
+      <h1 class="masthead-title" data-editable="true" data-field="mainTitle">Kế Hoạch Cưới Hỏi: Chú Rể Hiếu &amp; Cô Dâu Tuyền</h1>
+      <p class="masthead-subtitle" data-editable="true" data-field="subtitle">
+        Đợt 1: Lễ Đám Hỏi &amp; Tiệc Vu Quy tại Đồng Tháp (09/12/2026 ÂL) · Đợt 2: Lễ Cưới, Lễ Đưa Dâu &amp; Tiệc Thành Hôn tại Đắk Lắk (16/01/2027 ÂL)
+      </p>
+
+      <nav class="nav-strip" aria-label="Điều hướng nhanh">
+        <a class="nav-link" href="#tong-quan">Tổng quan</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="#hai-dot">Lịch trình 2 đợt</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="#tong-chi-phi">Tổng chi phí</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="#ngan-sach">Bảng dự toán ngân sách</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="#cong-viec">Danh sách công việc</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-primary" onclick="exportPlanText()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Xuất bản kế hoạch (.txt)
+        </button>
+        <button type="button" class="btn btn-secondary" id="reset-btn" onclick="resetAllData(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Khôi phục dữ liệu gốc
+        </button>
+      </div>
+    </header>
+
+    <div class="edit-hint-bar">
+      <span><strong>Chỉnh sửa trực tiếp:</strong> Nhấp vào bất kỳ dòng chữ nào có gạch chân nét đứt (tên lễ, lịch trình, thành viên, mâm tráp, sính lễ, tên việc…) để sửa trực tiếp trên trang.</span>
+      <span class="save-status" id="save-status">Đã sẵn sàng · Tự động lưu</span>
+    </div>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section id="tong-quan" class="kpi-strip" aria-label="Tóm tắt các mốc chính và ngân sách">
+      <div class="kpi-cell">
+        <span class="label-voice">Đợt 1 · Đồng Tháp</span>
+        <div class="kpi-value tabular" data-editable="true" data-field="kpiDate1">16/01/2027</div>
+        <span class="kpi-caption" data-editable="true" data-field="kpiSub1">09/12/2026 Âm lịch · Lễ bắt đầu 08:00 sáng</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="label-voice">Đợt 2 · Đắk Lắk</span>
+        <div class="kpi-value tabular" data-editable="true" data-field="kpiDate2">21/02/2027</div>
+        <span class="kpi-caption" data-editable="true" data-field="kpiSub2">16/01/2027 Âm lịch (ra Tết) · Cư Kuin &amp; BMT</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="label-voice">Tổng chi phí Đợt 2</span>
+        <div class="kpi-value accent tabular" id="kpi-4b-total">0 VNĐ</div>
+        <span class="kpi-caption">Tiệc BMT &amp; lễ gia tiên Cư Kuin</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="label-voice">Tổng Ngân Sách &amp; Tiến Độ</span>
+        <div class="kpi-value tabular" id="kpi-grand-total">108.000.000 VNĐ</div>
+        <span class="kpi-caption" id="kpi-progress-text">0 / 0 công việc hoàn thành (0%)</span>
+      </div>
+    </section>
+
+    <!-- SECTION I: TWO-PHASE WEDDING SCHEDULE & LOGISTICS -->
+    <section id="hai-dot" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">I. Cấu Trúc Hai Đợt Sự Kiện Chính</h2>
+          <p class="section-desc">Toàn bộ thông tin di chuyển, thành phần đoàn, 6 mâm tráp và bộ sính lễ đều có thể chỉnh sửa trực tiếp.</p>
+        </div>
+      </div>
+
+      <div class="phases-grid">
+        <!-- PHASE 1 CARD -->
+        <article class="phase-panel">
+          <div class="phase-header">
+            <div>
+              <span class="phase-badge oxblood">Đợt 1 · Nhà Gái Đồng Tháp</span>
+              <h3 style="margin-top: var(--space-xs); font-size: var(--headline-size);" data-editable="true" data-field="p1Title">Lễ Đám Hỏi &amp; Tiệc Vu Quy</h3>
+            </div>
+            <div style="text-align: right;">
+              <div class="meta-val tabular" data-editable="true" data-field="p1Date">09/12/2026 ÂL · 16/01/2027 DL</div>
+              <div style="font-size: 0.9rem; color: var(--primary); font-weight: 700;" data-editable="true" data-field="p1Time">Bắt đầu lễ lúc 08:00 sáng</div>
+            </div>
+          </div>
+
+          <div class="phase-meta-grid">
+            <div class="meta-item">
+              <span class="label-muted">Di chuyển từ Đắk Lắk</span>
+              <span class="meta-val" data-editable="true" data-field="p1Transport">Xe 16 chỗ · Khởi hành 08/12 ÂL (15/01/2027 DL)</span>
+            </div>
+            <div class="meta-item">
+              <span class="label-muted">Lưu trú gần nhà gái</span>
+              <span class="meta-val" data-editable="true" data-field="p1Hotel">Nhà nghỉ gần nhà gái nhờ nhà gái tìm</span>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <span class="label-voice">Thành phần đoàn nhà trai (7 người)</span>
+            <p style="margin: 0; font-weight: 600;" data-editable="true" data-field="p1Delegation">
+              Mẹ, Cậu Hai Sành, Dượng, Chị, Chú, Mự và Chú rể Hiếu.
+            </p>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+              <span class="label-voice">Đã chốt 6 mâm tráp lễ</span>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Nhấp từng ô để chỉnh sửa</span>
+            </div>
+            <div class="trap-grid" id="trap-list-container">
+              <!-- Rendered by JS so edits persist -->
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <span class="label-voice">Bộ sính lễ đã chốt</span>
+            <ul class="detail-list">
+              <li>
+                <strong>Trang sức vàng:</strong>
+                <span data-editable="true" data-field="p1Gold">1 kiềng, 1 đôi bông tai, 1 đôi lắc tay, 1 dây chuyền, nhẫn trơn (1.5 cây vàng + 5 chỉ 18K)</span>
+              </li>
+              <li>
+                <strong>Tiền nạp tài:</strong>
+                <span data-editable="true" data-field="p1NapTai">30.000.000 VNĐ</span>
+              </li>
+              <li>
+                <strong>Tiền phụ cỗ:</strong>
+                <span data-editable="true" data-field="p1PhuCo">10.000.000 VNĐ</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="detail-box" style="border-left-color: var(--secondary);">
+            <span class="label-voice" style="color: var(--secondary);">Lịch trình sau lễ &amp; nhập tiệc (10/12 ÂL)</span>
+            <p style="margin: 0;" data-editable="true" data-field="p1After">
+              Sau khi hoàn tất nghi thức và nhập tiệc Vu Quy tại Đồng Tháp, ngày 10/12 Âm lịch (17/01/2027 Dương lịch), hai vợ chồng về lại TP.HCM làm việc; đoàn nhà trai khởi hành về Đắk Lắk.
+            </p>
+          </div>
+        </article>
+
+        <!-- PHASE 2 CARD -->
+        <article class="phase-panel phase-two">
+          <div class="phase-header">
+            <div>
+              <span class="phase-badge">Đợt 2 · Nhà Trai Đắk Lắk</span>
+              <h3 style="margin-top: var(--space-xs); font-size: var(--headline-size);" data-editable="true" data-field="p2Title">Lễ Cưới, Lễ Đưa Dâu &amp; Tiệc Thành Hôn</h3>
+            </div>
+            <div style="text-align: right;">
+              <div class="meta-val tabular" data-editable="true" data-field="p2Date">16/01/2027 ÂL (ra Tết) · 21/02/2027 DL</div>
+              <div style="font-size: 0.9rem; color: var(--secondary); font-weight: 700;" data-editable="true" data-field="p2Time">Sáng tại Cư Kuin · Trưa tại BMT</div>
+            </div>
+          </div>
+
+          <div class="phase-meta-grid">
+            <div class="meta-item">
+              <span class="label-muted">Di chuyển của họ nhà gái</span>
+              <span class="meta-val" data-editable="true" data-field="p2Transport">Xe hợp đồng từ Đồng Tháp lên Đắk Lắk</span>
+            </div>
+            <div class="meta-item">
+              <span class="label-muted">Địa điểm nghi lễ &amp; đãi tiệc</span>
+              <span class="meta-val" data-editable="true" data-field="p2Venues">Nhà trai (Cư Kuin) & Sảnh tiệc Nhà hàng</span>
+            </div>
+          </div>
+
+          <div class="detail-box" style="border-left-color: var(--secondary);">
+            <span class="label-voice" style="color: var(--secondary);">Buổi sáng · Lễ Gia Tiên &amp; Lễ Đưa Dâu tại Cư Kuin</span>
+            <p style="margin: 0;" data-editable="true" data-field="p2Morning">
+              Họ nhà gái đi xe hợp đồng từ Đồng Tháp lên nhà trai tại huyện Cư Kuin, Đắk Lắk. Hai bên gia đình thực hiện nghi thức đón tiếp, dâng hương bàn thờ gia tiên nhà trai, ra mắt họ hàng nội ngoại và trao quà mừng trong buổi sáng.
+            </p>
+          </div>
+
+          <div class="detail-box" style="border-left-color: var(--primary);">
+            <span class="label-voice">Buổi trưa · Tiệc Thành Hôn tại TP. Buôn Ma Thuột</span>
+            <p style="margin: 0;" data-editable="true" data-field="p2Noon">
+              Đến trưa, hai gia đình cùng quan khách di chuyển ra sảnh tiệc nhà hàng ở TP. Buôn Ma Thuột để tổ chức Tiệc Thành Hôn chiêu đãi chính thức với chương trình âm thanh, MC và nghi thức sân khấu trang trọng.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <span class="label-voice">Lưu ý điều phối Đợt 2 (Ra Tết)</span>
+            <ul class="detail-list">
+              <li data-editable="true" data-field="p2Note1">Chốt sớm hợp đồng xe đoàn nhà gái (8.000.000 VNĐ) vì thời điểm mùng 16 tháng Giêng sau Tết vẫn đông khách liên tỉnh.</li>
+              <li data-editable="true" data-field="p2Note2">Kiểm tra lại kịch bản chương trình, âm thanh MC (5.000.000 VNĐ) và số bàn tiệc chính thức (50.000.000 VNĐ) với sảnh tiệc Buôn Ma Thuột trước ngày cưới 1 tuần.</li>
+              <li data-editable="true" data-field="p2Note3">Bố trí người phụ trách đón đoàn họ nhà gái tại Cư Kuin và hướng dẫn lộ trình di chuyển ra sảnh tiệc Buôn Ma Thuột buổi trưa.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION II: WEDDING COST TOTALS -->
+    <section id="tong-chi-phi" class="section-block">
+      <div class="card-4b">
+        <div class="card-4b-head">
+          <div>
+            <span class="label-voice">Tổng hợp chi phí · Tự động cộng tổng</span>
+            <h2 class="section-title" data-editable="true" data-field="totalCostTitle">Tổng Chi Phí Cưới Hỏi Hai Đợt</h2>
+            <p class="section-desc" data-editable="true" data-field="totalCostDesc">
+              Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.
+            </p>
+          </div>
+          <div class="card-4b-total-box">
+            <div class="cost-total-card">
+              <span class="label-muted">Toàn kế hoạch</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-all">0 VNĐ</div>
+            </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Đợt 1 · Đồng Tháp</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-dot1">0 VNĐ</div>
+            </div>
+            <div class="cost-total-card">
+              <span class="label-muted">Đợt 2 · Đắk Lắk</span>
+              <div class="card-4b-total-amount tabular" id="cost-total-dot2">0 VNĐ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-4b-items" id="card-4b-items-grid">
+          <!-- Rendered by JS from state.budgetItems where group === '4B' -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: FULL BUDGET TRACKER & AUTO CALCULATOR -->
+    <section id="ngan-sach" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">II. Bảng Dự Toán &amp; Tự Động Tính Tổng Ngân Sách</h2>
+          <p class="section-desc">Cập nhật số tiền dự kiến, số tiền đã thanh toán/đặt cọc hoặc thêm khoản chi mới; tổng ngân sách tự động tính tức thì.</p>
+        </div>
+      </div>
+
+      <div class="budget-summary-bar">
+        <div class="field">
+          <label for="target-budget-input">Ngân sách dự trù tối đa (VNĐ)</label>
+          <input type="number" id="target-budget-input" class="input-ctrl input-num" min="0" step="500000" oninput="updateTargetBudget(this.value)">
+        </div>
+        <div class="meta-item">
+          <span class="label-muted">Tổng chi phí dự kiến</span>
+          <span class="kpi-value tabular" id="sum-planned">0 VNĐ</span>
+          <span style="font-size: 0.85rem; color: var(--on-surface-variant);" id="sum-budget-diff">So với mục tiêu</span>
+        </div>
+        <div class="meta-item">
+          <span class="label-muted">Đã thanh toán / Đặt cọc</span>
+          <span class="kpi-value tabular" style="color: var(--positive);" id="sum-paid">0 VNĐ</span>
+          <span style="font-size: 0.85rem; color: var(--on-surface-variant);" id="sum-paid-pct">0% đã chi</span>
+        </div>
+        <div class="meta-item">
+          <span class="label-muted">Số tiền còn phải thanh toán</span>
+          <span class="kpi-value tabular" style="color: var(--primary);" id="sum-remaining">0 VNĐ</span>
+          <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Dự kiến trừ đã thanh toán</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="alloc-track" aria-label="Tỷ trọng phân bổ ngân sách theo nhóm">
+          <div class="alloc-seg seg-1" id="seg-dot1" style="width: 0%;"></div>
+          <div class="alloc-seg seg-2" id="seg-4b" style="width: 0%;"></div>
+          <div class="alloc-seg seg-3" id="seg-dot2" style="width: 0%;"></div>
+          <div class="alloc-seg seg-4" id="seg-chung" style="width: 0%;"></div>
+        </div>
+        <div class="alloc-legend" style="margin-top: var(--space-xs);">
+          <span><span class="legend-dot" style="background-color: var(--data-1);"></span>Đợt 1 · Đồng Tháp (<strong id="leg-dot1" class="tabular">0 ₫</strong>)</span>
+          <span><span class="legend-dot" style="background-color: var(--data-3);"></span>Đợt 2 · Tiệc BMT (<strong id="leg-4b" class="tabular">0 ₫</strong>)</span>
+          <span><span class="legend-dot" style="background-color: var(--data-2);"></span>Đợt 2 · Gia tiên Cư Kuin (<strong id="leg-dot2" class="tabular">0 ₫</strong>)</span>
+          <span><span class="legend-dot" style="background-color: var(--data-4);"></span>Chuẩn bị chung &amp; Phát sinh (<strong id="leg-chung" class="tabular">0 ₫</strong>)</span>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-pills" role="group" aria-label="Lọc bảng ngân sách theo nhóm">
+          <button type="button" class="pill-btn active" data-bfilter="all" onclick="setBudgetFilter('all')">Tất cả</button>
+          <button type="button" class="pill-btn" data-bfilter="dot1" onclick="setBudgetFilter('dot1')">Đợt 1 · Đồng Tháp</button>
+          <button type="button" class="pill-btn" data-bfilter="4B" onclick="setBudgetFilter('4B')">Đợt 2 · Tiệc BMT</button>
+          <button type="button" class="pill-btn" data-bfilter="dot2" onclick="setBudgetFilter('dot2')">Đợt 2 · Cư Kuin</button>
+          <button type="button" class="pill-btn" data-bfilter="chung" onclick="setBudgetFilter('chung')">Chuẩn bị chung</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 82px;">Thứ tự</th>
+              <th>Hạng mục chi phí</th>
+              <th style="width: 145px;">Nhóm</th>
+              <th class="num" style="width: 155px;">Dự kiến (VNĐ)</th>
+              <th class="num" style="width: 155px;">Đã chi (VNĐ)</th>
+              <th class="num" style="width: 140px;">Còn lại (VNĐ)</th>
+              <th style="width: 120px;">Trạng thái</th>
+              <th>Ghi chú</th>
+              <th style="width: 72px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="budget-tbody">
+            <!-- Rendered by JS -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TỔNG CỘNG (THEO BỘ LỌC HIỆN TẠI)</td>
+              <td class="num tabular" id="tfoot-planned">0 ₫</td>
+              <td class="num tabular" id="tfoot-paid">0 ₫</td>
+              <td class="num tabular" id="tfoot-rem">0 ₫</td>
+              <td colspan="3" id="tfoot-note" style="font-weight: 400; font-style: italic;">Tổng hợp toàn bộ nhóm chi phí</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Add New Budget Item Form -->
+      <form class="add-form-grid" onsubmit="addBudgetItem(event)">
+        <div class="field" style="grid-column: span 2;">
+          <label for="new-b-name">Tên hạng mục chi phí mới</label>
+          <input type="text" id="new-b-name" class="input-ctrl" placeholder="Ví dụ: Hoa tươi cổng cưới, Thiệp mời…">
+        </div>
+        <div class="field">
+          <label for="new-b-group">Thuộc nhóm</label>
+          <select id="new-b-group" class="select-ctrl">
+            <option value="dot1">Đợt 1 · Đồng Tháp</option>
+              <option value="4B">Đợt 2 · Tiệc BMT</option>
+            <option value="dot2">Đợt 2 · Cư Kuin</option>
+            <option value="chung">Chuẩn bị chung</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="new-b-planned">Số tiền dự kiến (VNĐ)</label>
+          <input type="number" id="new-b-planned" class="input-ctrl input-num" min="0" step="100000" value="0">
+        </div>
+        <div class="field">
+          <label for="new-b-paid">Đã thanh toán (VNĐ)</label>
+          <input type="number" id="new-b-paid" class="input-ctrl input-num" min="0" step="100000" value="0">
+        </div>
+        <div class="field">
+          <label for="new-b-note">Ghi chú</label>
+          <input type="text" id="new-b-note" class="input-ctrl" placeholder="Đơn vị cung cấp / ghi chú">
+        </div>
+        <div class="field">
+          <button type="submit" class="btn btn-primary">+ Thêm khoản chi</button>
+        </div>
+      </form>
+      <div class="inline-msg" id="budget-msg" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION IV: INTERACTIVE TASK TRACKER -->
+    <section id="cong-viec" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">III. Bảng Điều Phối Công Việc &amp; Tiến Độ</h2>
+          <p class="section-desc">Kéo thả biểu tượng ⋮⋮ hoặc bấm nút ↑ ↓ để đổi thứ tự công việc; bấm nhãn trạng thái để chuyển Hoàn thành / Đang làm / Chưa làm.</p>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); font-size: 0.95rem;">
+          <span>Tiến độ tổng thể: <strong id="task-summary-counts" class="tabular">0 hoàn thành · 0 đang làm · 0 chưa làm</strong></span>
+          <strong id="task-summary-pct" class="tabular" style="color: var(--primary);">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="task-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div style="display: grid; gap: var(--space-xs);">
+          <span class="label-muted">Lọc theo đợt</span>
+          <div class="filter-pills" role="group" aria-label="Lọc công việc theo đợt">
+            <button type="button" class="pill-btn active" data-tphase="all" onclick="setTaskPhaseFilter('all')">Tất cả</button>
+            <button type="button" class="pill-btn" data-tphase="dot1" onclick="setTaskPhaseFilter('dot1')">Đợt 1 · Đồng Tháp</button>
+            <button type="button" class="pill-btn" data-tphase="dot2" onclick="setTaskPhaseFilter('dot2')">Đợt 2 · Đắk Lắk</button>
+            <button type="button" class="pill-btn" data-tphase="chung" onclick="setTaskPhaseFilter('chung')">Chuẩn bị chung</button>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-xs);">
+          <span class="label-muted">Lọc theo trạng thái</span>
+          <div class="filter-pills" role="group" aria-label="Lọc công việc theo trạng thái">
+            <button type="button" class="pill-btn active" data-tstatus="all" onclick="setTaskStatusFilter('all')">Tất cả</button>
+            <button type="button" class="pill-btn" data-tstatus="done" onclick="setTaskStatusFilter('done')">Hoàn thành</button>
+            <button type="button" class="pill-btn" data-tstatus="doing" onclick="setTaskStatusFilter('doing')">Đang làm</button>
+            <button type="button" class="pill-btn" data-tstatus="todo" onclick="setTaskStatusFilter('todo')">Chưa làm</button>
+          </div>
+        </div>
+
+        <div class="field" style="min-width: 220px;">
+          <label for="task-search-input">Tìm kiếm công việc</label>
+          <input type="text" id="task-search-input" class="input-ctrl" placeholder="Nhập từ khoá…" oninput="setTaskSearch(this.value)">
+        </div>
+      </div>
+
+      <!-- Add New Task Form -->
+      <form class="add-form-grid" onsubmit="addTask(event)">
+        <div class="field" style="grid-column: span 2;">
+          <label for="new-t-title">Tên công việc mới</label>
+          <input type="text" id="new-t-title" class="input-ctrl" placeholder="Ví dụ: Xác nhận giờ xe đón đoàn nhà gái…">
+        </div>
+        <div class="field">
+          <label for="new-t-phase">Giai đoạn</label>
+          <select id="new-t-phase" class="select-ctrl">
+            <option value="dot1">Đợt 1 · Đồng Tháp</option>
+            <option value="dot2">Đợt 2 · Đắk Lắk</option>
+            <option value="chung">Chuẩn bị chung</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="new-t-owner">Người phụ trách</label>
+          <input type="text" id="new-t-owner" class="input-ctrl" placeholder="Hiếu / Tuyền / Mự / Mẹ…">
+        </div>
+        <div class="field">
+          <label for="new-t-due">Mốc thời gian</label>
+          <input type="text" id="new-t-due" class="input-ctrl" placeholder="08/12 ÂL / 16/01 ÂL…">
+        </div>
+        <div class="field">
+          <label for="new-t-status">Trạng thái</label>
+          <select id="new-t-status" class="select-ctrl">
+            <option value="todo">Chưa làm</option>
+            <option value="doing">Đang làm</option>
+            <option value="done">Hoàn thành</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label for="new-t-note">Ghi chú chi tiết</label>
+          <input type="text" id="new-t-note" class="input-ctrl" placeholder="Chi tiết thực hiện hoặc lưu ý riêng">
+        </div>
+        <div class="field">
+          <button type="submit" class="btn btn-primary">+ Thêm công việc</button>
+        </div>
+      </form>
+      <div class="inline-msg" id="task-msg" aria-live="polite"></div>
+
+      <div id="task-list-container" class="task-list" aria-live="polite">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Kế Hoạch Cưới Hỏi Hiếu &amp; Tuyền</strong> · Đắk Lắk — Đồng Tháp (2026–2027)
+      </div>
+      <div>
+        Tham khảo cấu trúc chuẩn bị cưới truyền thống hai miền, quy trình gộp lễ và dự toán ngân sách cưới Việt Nam.
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBumOflmnQMSPNofsoTKuDfZ0Ulatw3vmY",
+      authDomain: "damcuoi-1b2ea.firebaseapp.com",
+      databaseURL: "https://damcuoi-1b2ea-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "damcuoi-1b2ea",
+      storageBucket: "damcuoi-1b2ea.firebasestorage.app",
+      messagingSenderId: "54696299250",
+      appId: "1:54696299250:web:a549d8774efbbf09a41e6b",
+      measurementId: "G-BTHSELFTLE"
+    };
+
+    let weddingDatabase = null;
+    let weddingDatabaseRef = null;
+    let applyingRemoteState = false;
+
+    const DEFAULT_STATE = {
+      texts: {
+        kicker: `ĐẮK LẮK — ĐỒNG THÁP · SỔ TAY KẾ HOẠCH CƯỚI HỎI HAI ĐỢT`,
+        mainTitle: `Kế Hoạch Cưới Hỏi: Chú Rể Hiếu & Cô Dâu Tuyền`,
+        subtitle: `Đợt 1: Lễ Đám Hỏi & Tiệc Vu Quy tại Đồng Tháp (09/12/2026 ÂL) · Đợt 2: Lễ Cưới, Lễ Đưa Dâu & Tiệc Thành Hôn tại Đắk Lắk (16/01/2027 ÂL)`,
+        kpiDate1: `16/01/2027`,
+        kpiSub1: `09/12/2026 Âm lịch · Lễ bắt đầu 08:00 sáng`,
+        kpiDate2: `21/02/2027`,
+        kpiSub2: `16/01/2027 Âm lịch (ra Tết) · Cư Kuin & BMT`,
+        p1Title: `Lễ Đám Hỏi & Tiệc Vu Quy`,
+        p1Date: `09/12/2026 ÂL · 16/01/2027 DL`,
+        p1Time: `Bắt đầu lễ lúc 08:00 sáng`,
+        p1Transport: `Xe 16 chỗ · Khởi hành 08/12 ÂL (15/01/2027 DL)`,
+        p1Hotel: `Nhà nghỉ gần nhà gái nhờ nhà gái tìm`,
+        p1Delegation: `Mẹ, Cậu Hai Sành, Dượng, Chị, Chú, Mự và Chú rể Hiếu.`,
+        p1Gold: `1 kiềng, 1 đôi bông tai, 1 đôi lắc tay, 1 dây chuyền, nhẫn trơn (1.5 cây vàng + 5 chỉ 18K)`,
+        p1NapTai: `30.000.000 VNĐ`,
+        p1PhuCo: `10.000.000 VNĐ`,
+        p1After: `Sau khi hoàn tất nghi thức và nhập tiệc Vu Quy tại Đồng Tháp, ngày 10/12 Âm lịch (17/01/2027 Dương lịch), hai vợ chồng về lại TP.HCM làm việc; đoàn nhà trai khởi hành về Đắk Lắk.`,
+        p2Title: `Lễ Cưới, Lễ Đưa Dâu & Tiệc Thành Hôn`,
+        p2Date: `16/01/2027 ÂL (ra Tết) · 21/02/2027 DL`,
+        p2Time: `Sáng tại Cư Kuin · Trưa tại BMT`,
+        p2Transport: `Xe hợp đồng từ Đồng Tháp lên Đắk Lắk`,
+        p2Venues: `Nhà trai (Cư Kuin) & Sảnh tiệc Nhà hàng`,
+        p2Morning: `Họ nhà gái đi xe hợp đồng từ Đồng Tháp lên nhà trai tại huyện Cư Kuin, Đắk Lắk. Hai bên gia đình thực hiện nghi thức đón tiếp, dâng hương bàn thờ gia tiên nhà trai, ra mắt họ hàng nội ngoại và trao quà mừng trong buổi sáng.`,
+        p2Noon: `Đến trưa, hai gia đình cùng quan khách di chuyển ra sảnh tiệc nhà hàng ở TP. Buôn Ma Thuột để tổ chức Tiệc Thành Hôn chiêu đãi chính thức với chương trình âm thanh, MC và nghi thức sân khấu trang trọng.`,
+        p2Note1: `Chốt sớm hợp đồng xe đoàn nhà gái (8.000.000 VNĐ) vì thời điểm mùng 16 tháng Giêng sau Tết vẫn đông khách liên tỉnh.`,
+        p2Note2: `Kiểm tra lại kịch bản chương trình, âm thanh MC (5.000.000 VNĐ) và số bàn tiệc chính thức (50.000.000 VNĐ) với sảnh tiệc Buôn Ma Thuột trước ngày cưới 1 tuần.`,
+        p2Note3: `Bố trí người phụ trách đón đoàn họ nhà gái tại Cư Kuin và hướng dẫn lộ trình di chuyển ra sảnh tiệc Buôn Ma Thuột buổi trưa.`,
+        totalCostTitle: `Tổng Chi Phí Cưới Hỏi Hai Đợt`,
+        totalCostDesc: `Tổng dự kiến được tính tự động từ các khoản trong bảng ngân sách: toàn kế hoạch, Đợt 1 và Đợt 2. Cập nhật số tiền ở bảng bên dưới để xem tổng mới.`
+      },
+      traps: [
+        `Trầu cau`,
+        `Trà`,
+        `Rượu`,
+        `Táo / Lê / Trái cây ngũ quả`,
+        `Bánh phu thê / bánh pía mini`,
+        `Đường / bột ngọt / Bánh Lu / Bánh Danisa`
+      ],
+      targetBudget: 250000000,
+      budgetItems: [
+        {
+          id: `b_4b_1`,
+          name: `Cọc sảnh tiệc (Buôn Ma Thuột)`,
+          group: `4B`,
+          planned: 0,
+          paid: 10000000,
+          status: `todo`,
+          note: `Giữ sảnh Tiệc Thành Hôn TP. Buôn Ma Thuột`
+        },
+        {
+          id: `b_4b_2`,
+          name: `Thuê xe nhà gái đợt hai`,
+          group: `4B`,
+          planned: 0,
+          paid: 0,
+          status: `todo`,
+          note: `Xe hợp đồng Đồng Tháp — Cư Kuin — BMT (16/01 ÂL)`
+        },
+        {
+          id: `b_4b_3`,
+          name: `Tiệc cưới chiêu đãi chính thức`,
+          group: `4B`,
+          planned: 0,
+          paid: 0,
+          status: `todo`,
+          note: `Tiệc Thành Hôn trưa 21/02/2027 tại BMT`
+        },
+        {
+          id: `b_4b_4`,
+          name: `Âm thanh MC`,
+          group: `4B`,
+          planned: 0,
+          paid: 0,
+          status: `todo`,
+          note: `Hệ thống âm thanh sân khấu & MC dẫn lễ`
+        },
+        {
+          id: `b_1_1`,
+          name: `Tiền nạp tài (Bộ sính lễ Đợt 1)`,
+          group: `dot1`,
+          planned: 30000000,
+          paid: 30000000,
+          status: `doing`,
+          note: `Đã chốt cho Lễ Đám Hỏi tại Đồng Tháp (09/12 ÂL)`
+        },
+        {
+          id: `b_1_2`,
+          name: `Tiền phụ cỗ nhà gái (Đợt 1)`,
+          group: `dot1`,
+          planned: 10000000,
+          paid: 10000000,
+          status: `doing`,
+          note: `Đã chốt phụ tiệc Vu Quy tại Đồng Tháp`
+        },
+        {
+          id: `b_1_3`,
+          name: `Bộ sính lễ vàng & nhẫn trơn`,
+          group: `dot1`,
+          planned: 70000000,
+          paid: 70000000,
+          status: `doing`,
+          note: `1 kiềng, 1 đôi bông tai, 1 đôi lắc tay, 1 dây chuyền, nhẫn trơn (1.5 cây vàng + 5 chỉ 18K)`
+        },
+        {
+          id: `b_1_4`,
+          name: `6 mâm tráp lễ Đám Hỏi`,
+          group: `dot1`,
+          planned: 0,
+          paid: 0,
+          status: `doing`,
+          note: `Trầu cau, Trà, Rượu, Táo/Lê/Ngũ quả, Bánh phu thê/pía mini, Đường/bột ngọt/Bánh Lu/Danisa`
+        },
+        {
+          id: `b_1_5`,
+          name: `Thuê xe 16 chỗ Đắk Lắk — Đồng Tháp (Đợt 1)`,
+          group: `dot1`,
+          planned: 13000000,
+          paid: 1000000,
+          status: `done`,
+          note: `Đi từ ngày 08/12 ÂL, về ngày 10/12 ÂL cho đoàn 7 người`
+        },
+        {
+          id: `b_1_6`,
+          name: `Nhà nghỉ đoàn nhà trai gần nhà gái`,
+          group: `dot1`,
+          planned: 0,
+          paid: 0,
+          status: `doing`,
+          note: `Nhờ nhà gái tìm và đặt gần nhà gái tại Đồng Tháp (đêm 08/12 ÂL)`
+        },
+        {
+          id: `b_2_1`,
+          name: `Lễ gia tiên & đón tiếp buổi sáng tại Cư Kuin`,
+                   group: `dot2`,
+          planned: 0,
+          paid: 0,
+          status: `todo`,
+          note: `Hoa bàn thờ gia tiên, trà bánh, cơm sáng đón họ nhà gái`
+        },
+        {
+          id: `b_c_1`,
+          name: `Trang phục cưới, trang điểm & chụp ảnh/quay phim`,
+          group: `chung`,
+          planned: 0,
+          paid: 0,
+          status: `todo`,
+          note: `Áo dài, váy cưới, vest cho cô dâu chú rể cả 2 đợt`
+        },
+        {
+          id: `b_1_7`,
+          name: `Tiền thuê trang phục cưới`,
+          group: `dot1`,
+          planned: 4500000,
+          paid: 4500000,
+          status: `done`,
+          note: ``
+        }
+      ],
+      tasks: [
+        {
+          id: `t_1`, title: `Thuê nhà nghỉ cho nhà gái nghỉ ngơi 1 đêm`, phase: `dot2`, owner: `A Đức`, due: `8/12 AL`, status: `todo`,
+          note: `Trước đám hỏi nhà trai 1 ngày, nhà gái đến sớm nghỉ ngơi`
+        },
+        {
+          id: `t_2`, title: `Chuẩn bị phong bì tiền nạp tài, tiền phụ cỗ`, phase: `dot1`, owner: `Chị Giang`, due: `Trước 8/12 AL`, status: `doing`,
+          note: ``
+        },
+        {
+          id: `t_3`, title: `Thuê trang phục cưới cho cô dâu, chú rể`, phase: `dot1`, owner: `Hiếu, Tuyền`, due: `Trước 8/12 AL`, status: `doing`,
+          note: `Tìm studio đặt thuê 2 bộ áo cưới, áo dài cho lễ Đám hỏi`
+        },
+        {
+          id: `t_4`, title: `Nhờ phù rể bưng mâm quả`, phase: `dot1`, owner: `Hiếu`, due: `Trước 8/12 AL`, status: `doing`,
+          note: `Nhờ Hưng, Bin Tin Quân, Bôn Chí, Boy Công, cháu bên nhà gái`
+        },
+        {
+          id: `t_5`, title: `Nhờ nhà gái tìm & chốt nhà nghỉ gần nhà gái tại Đồng Tháp`, phase: `dot1`, owner: `Nhà gái`, due: `Trước 08/12 ÂL`, status: `doing`,
+          note: `Phục vụ đoàn 7 người nhà trai nghỉ đêm 08/12 ÂL trước giờ làm lễ 08:00 sáng`
+        },
+        {
+          id: `t_6`, title: `Thuê xe 16 chỗ khứ hồi Đắk Lắk — Đồng Tháp`, phase: `dot1`, owner: `A Đức`, due: `Khởi hành 08/12 ÂL (15/01/2027)`, status: `done`,
+          note: `Đón đoàn gồm Mẹ, Cậu Hai Sành, Dượng, Chị, Chú, Mự và Chú rể Hiếu`
+        },
+        {
+          id: `t_7`, title: `Chuẩn bị đủ 6 mâm tráp, hoa tươi cho lễ Đám Hỏi`, phase: `dot1`, owner: `Hiếu`, due: `Trước 08/12 ÂL`, status: `doing`,
+          note: `1. Trầu cau · 2. Trà · 3. Rượu · 4. Táo/Lê/Trái cây ngũ quả · 5. Bánh phu thê/bánh pía mini · 6. Đường/bột ngọt/Bánh Lu/Bánh Danisa`
+        },
+        {
+          id: `t_8`, title: `Mua sắm & kiểm tra bộ sính lễ vàng + tiền mặt`, phase: `dot1`, owner: `Chị Giang`, due: `Trước 08/12 ÂL`, status: `doing`,
+          note: `1 kiềng, 1 đôi bông tai, 1 đôi lắc tay, 1 dây chuyền, nhẫn trơn (1.5 cây vàng + 5 chỉ 18K) + 30tr nạp tài + 5tr phụ cỗ`
+        },
+        {
+          id: `t_9`, title: `Tổ chức Lễ Đám Hỏi & Tiệc Vu Quy tại Đồng Tháp`, phase: `dot1`, owner: `Hai gia đình & Cậu Hai Sành`, due: `09/12 ÂL (16/01/2027) · 08:00 sáng`, status: `todo`,
+          note: `Đúng 08:00 sáng tiến hành nghi thức trao tráp, gia tiên và nhập tiệc Vu Quy`
+        },
+        {
+          id: `t_10`, title: `Di chuyển sau lễ: Vợ chồng về TP.HCM, nhà trai về Đắk Lắk`, phase: `dot1`, owner: `Hiếu, Tuyền & Đoàn nhà trai`, due: `10/12 ÂL (17/01/2027)`, status: `todo`,
+          note: `Sắp xếp đồ đạc, đặt vé/giờ xe sớm để hai vợ chồng kịp quay lại TP.HCM làm việc`
+        },
+        {
+          id: `t_11`, title: `Đặt cọc sảnh tiệc nhà hàng TP. Buôn Ma Thuột (10 triệu)`, phase: `dot2`, owner: `Chú rể Hiếu & Gia đình`, due: `Sớm trước Tết`, status: `todo`,
+          note: `Hạng mục giữ sảnh tiệc trưa 16/01 ÂL (21/02/2027 DL)`
+        },
+        {
+          id: `t_12`, title: `Thuê xe hợp đồng đón họ nhà gái đợt hai từ Đồng Tháp (8 triệu)`, phase: `dot2`, owner: `Nhà gái`, due: `Trước Tết / Đầu tháng Giêng`, status: `todo`,
+          note: `Xe đưa họ nhà gái từ Đồng Tháp lên Cư Kuin buổi sáng và ra BMT buổi trưa`
+        },
+        {
+          id: `t_13`, title: `Chốt thực đơn tiệc cưới chiêu đãi chính thức & Âm thanh MC`, phase: `dot2`, owner: `Chú rể Hiếu & Cô dâu Tuyền`, due: `09/01 ÂL (trước cưới 1 tuần)`, status: `todo`,
+          note: `Chốt số lượng bàn, thực đơn món, kịch bản MC và test âm thanh`
+        },
+        {
+          id: `t_14`, title: `Lễ Gia Tiên, Lễ Đưa Dâu buổi sáng tại Cư Kuin & Tiệc Thành Hôn trưa tại BMT`, phase: `dot2`, owner: `Hai gia đình`, due: `16/01 ÂL (21/02/2027)`, status: `todo`,
+          note: `Đón họ nhà gái tại Cư Kuin làm lễ gia tiên buổi sáng, trưa di chuyển đãi tiệc ở TP. Buôn Ma Thuột`
+        },
+        {
+          id: `t_15`, title: `Hoàn tất đăng ký kết hôn & chuẩn bị trang phục hai đợt`, phase: `chung`, owner: `Hiếu & Tuyền`, due: `Trước 09/12 ÂL`, status: `doing`,
+          note: `Giấy tờ hộ tịch, áo dài, váy cưới, vest và lịch trang điểm/quay chụp`
+        }
+      ]
+    };
+
+    const LOCAL_STORAGE_KEY = 'damcuoi-ke-hoach-cuoi-hieu-tuyen-v1';
+
+    let appState = cloneData(DEFAULT_STATE);
+    let currentBudgetFilter = 'all';
+    let currentTaskPhase = 'all';
+    let currentTaskStatus = 'all';
+    let currentTaskSearch = '';
+    let draggedTaskId = null;
+    let saveTimer = null;
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function formatVND(num) {
+      const val = Math.round(Number(num) || 0);
+      return val.toLocaleString('vi-VN') + ' VNĐ';
+    }
+
+    function formatCompactVND(num) {
+      const val = Math.round(Number(num) || 0);
+      return val.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function groupLabel(group) {
+      if (group === 'dot1') return 'Đợt 1 · Đồng Tháp';
+      if (group === '4B') return 'Đợt 2 · Tiệc BMT';
+      if (group === 'dot2') return 'Đợt 2 · Cư Kuin';
+      return 'Chuẩn bị chung';
+    }
+
+    function phaseLabel(phase) {
+      if (phase === 'dot1') return 'Đợt 1 · Đồng Tháp';
+      if (phase === 'dot2') return 'Đợt 2 · Đắk Lắk';
+      return 'Chuẩn bị chung';
+    }
+
+    function statusText(st) {
+      if (st === 'done') return 'Hoàn thành';
+      if (st === 'doing') return 'Đang làm';
+      return 'Chưa làm';
+    }
+
+    function statusClass(st) {
+      if (st === 'done') return 'status-done';
+      if (st === 'doing') return 'status-doing';
+      return 'status-todo';
+    }
+
+    function cycleStatusValue(st) {
+      if (st === 'todo') return 'doing';
+      if (st === 'doing') return 'done';
+      return 'todo';
+    }
+
+    function setSaveStatus(text, isSaving) {
+      const el = document.getElementById('save-status');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isSaving ? 'var(--warning)' : 'var(--positive)';
+    }
+
+    async function persistState() {
+      setSaveStatus('Đang lưu thay đổi…', true);
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+
+        if (weddingDatabaseRef) {
+          await weddingDatabaseRef.set(appState);
+        }
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        setSaveStatus('Đã tự động lưu & đồng bộ', false);
+      } catch (err) {
+        setSaveStatus('Đã lưu máy · Chưa đồng bộ được', false);
+      }
+    }
+
+    function schedulePersist() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        persistState();
+      }, 220);
+    }
+
+    /* Inline editable text binding */
+    function hydrateStaticEditables() {
+      const els = document.querySelectorAll('[data-editable="true"][data-field]');
+      els.forEach(function(el) {
+        const key = el.getAttribute('data-field');
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+        if (key && appState.texts[key] !== undefined) {
+          el.textContent = appState.texts[key];
+        }
+        if (!el.dataset.bound) {
+          el.dataset.bound = '1';
+          el.addEventListener('input', function() {
+            const fieldKey = el.getAttribute('data-field');
+            if (fieldKey) {
+              appState.texts[fieldKey] = el.textContent.trim();
+              schedulePersist();
+            }
+          });
+        }
+      });
+    }
+
+    /* Render 6 Mâm Tráp */
+    function renderTraps() {
+      const container = document.getElementById('trap-list-container');
+      if (!container) return;
+      container.innerHTML = appState.traps.map(function(item, idx) {
+        return `<div class="trap-item">
+          <span class="trap-num tabular">${idx + 1}.</span>
+          <span data-editable="true" contenteditable="true" spellcheck="false" oninput="updateTrap(${idx}, this.textContent)">${escapeHTML(item)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function updateTrap(index, value) {
+      if (index >= 0 && index < appState.traps.length) {
+        appState.traps[index] = value.trim();
+        schedulePersist();
+      }
+    }
+
+    /* Cost totals and wedding-venue cost cards */
+    function renderSection4B() {
+      const grid = document.getElementById('card-4b-items-grid');
+      const kpiEl = document.getElementById('kpi-4b-total');
+      if (!grid) return;
+
+      const items4B = appState.budgetItems.filter(function(item) {
+        return item.group === '4B';
+      });
+
+      const totals = appState.budgetItems.reduce(function(sum, item) {
+        const planned = Math.max(0, Number(item.planned) || 0);
+        sum.all += planned;
+        if (item.group === 'dot1') sum.dot1 += planned;
+        if (item.group === 'dot2' || item.group === '4B') sum.dot2 += planned;
+        return sum;
+      }, { all: 0, dot1: 0, dot2: 0 });
+
+      const totalEls = {
+        all: document.getElementById('cost-total-all'),
+        dot1: document.getElementById('cost-total-dot1'),
+        dot2: document.getElementById('cost-total-dot2')
+      };
+      Object.keys(totalEls).forEach(function(key) {
+        if (totalEls[key]) totalEls[key].textContent = formatVND(totals[key]);
+      });
+      if (kpiEl) kpiEl.textContent = formatVND(totals.dot2);
+
+      if (items4B.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <p style="margin: 0;">Chưa có hạng mục chi phí tiệc tại BMT. Bạn có thể thêm ở bảng ngân sách bên dưới.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items4B.map(function(item) {
+        return `<div class="item-4b">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: var(--space-xs);">
+            <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'name', this.textContent)">${escapeHTML(item.name)}</strong>
+            <button type="button" class="status-badge ${statusClass(item.status)}" onclick="cycleBudgetStatus('${item.id}')" title="Nhấn để đổi trạng thái">${statusText(item.status)}</button>
+          </div>
+          <div style="font-size: 0.88rem; color: var(--on-surface-variant);" data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'note', this.textContent)">${escapeHTML(item.note)}</div>
+          <div class="item-4b-amount-row">
+            <label for="b4-amt-${item.id}" class="label-muted" style="flex-shrink: 0;">Chi phí:</label>
+            <input type="number" id="b4-amt-${item.id}" class="input-inline input-num" min="0" step="500000" value="${Number(item.planned) || 0}" onchange="updateBudgetAmount('${item.id}', 'planned', this.value)">
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    /* Full Budget Table & Calculations */
+    function renderBudgetSection() {
+      const targetInput = document.getElementById('target-budget-input');
+      if (targetInput && document.activeElement !== targetInput) {
+        targetInput.value = Number(appState.targetBudget) || 0;
+      }
+
+      // Compute totals across ALL items
+      let allPlanned = 0;
+      let allPaid = 0;
+      const byGroup = { dot1: 0, '4B': 0, dot2: 0, chung: 0 };
+
+      appState.budgetItems.forEach(function(item) {
+        const p = Math.max(0, Number(item.planned) || 0);
+        const d = Math.max(0, Number(item.paid) || 0);
+        allPlanned += p;
+        allPaid += d;
+        if (byGroup[item.group] !== undefined) {
+          byGroup[item.group] += p;
+        } else {
+          byGroup.chung += p;
+        }
+      });
+
+      const allRem = Math.max(0, allPlanned - allPaid);
+      const target = Math.max(0, Number(appState.targetBudget) || 0);
+      const diff = target - allPlanned;
+      const paidPct = allPlanned > 0 ? Math.round((allPaid / allPlanned) * 100) : 0;
+
+      const elPlanned = document.getElementById('sum-planned');
+      const elPaid = document.getElementById('sum-paid');
+      const elRem = document.getElementById('sum-remaining');
+      const elDiff = document.getElementById('sum-budget-diff');
+      const elPaidPct = document.getElementById('sum-paid-pct');
+      const elKpiGrand = document.getElementById('kpi-grand-total');
+
+      if (elPlanned) elPlanned.textContent = formatVND(allPlanned);
+      if (elPaid) elPaid.textContent = formatVND(allPaid);
+      if (elRem) elRem.textContent = formatVND(allRem);
+      if (elKpiGrand) elKpiGrand.textContent = formatVND(allPlanned);
+      if (elPaidPct) elPaidPct.textContent = `${paidPct}% trên tổng dự kiến`;
+      if (elDiff) {
+        if (target === 0) {
+          elDiff.textContent = 'Chưa đặt ngân sách trần';
+          elDiff.style.color = 'var(--on-surface-variant)';
+        } else if (diff >= 0) {
+          elDiff.textContent = `Còn dư dự phòng ${formatCompactVND(diff)}`;
+          elDiff.style.color = 'var(--positive)';
+        } else {
+          elDiff.textContent = `Vượt dự trù ${formatCompactVND(Math.abs(diff))}`;
+          elDiff.style.color = 'var(--error)';
+        }
+      }
+
+      // Allocation bar
+      const base = allPlanned > 0 ? allPlanned : 1;
+      const setSeg = function(id, val, legId) {
+        const s = document.getElementById(id);
+        const l = document.getElementById(legId);
+        if (s) s.style.width = ((val / base) * 100).toFixed(2) + '%';
+        if (l) l.textContent = formatCompactVND(val);
+      };
+      setSeg('seg-dot1', byGroup.dot1, 'leg-dot1');
+      setSeg('seg-4b', byGroup['4B'], 'leg-4b');
+      setSeg('seg-dot2', byGroup.dot2, 'leg-dot2');
+      setSeg('seg-chung', byGroup.chung, 'leg-chung');
+
+      // Filter pills active state
+      document.querySelectorAll('[data-bfilter]').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-bfilter') === currentBudgetFilter);
+      });
+
+      // Render table rows
+      const tbody = document.getElementById('budget-tbody');
+      if (!tbody) return;
+
+      const filtered = appState.budgetItems.filter(function(item) {
+        return currentBudgetFilter === 'all' || item.group === currentBudgetFilter;
+      });
+
+      let fPlanned = 0;
+      let fPaid = 0;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">Không có hạng mục nào trong nhóm này.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(function(item) {
+          const p = Math.max(0, Number(item.planned) || 0);
+          const d = Math.max(0, Number(item.paid) || 0);
+          const r = Math.max(0, p - d);
+          fPlanned += p;
+          fPaid += d;
+          const idx = appState.budgetItems.findIndex(function(x) { return x.id === item.id; });
+          const isFirst = idx === 0;
+          const isLast = idx === appState.budgetItems.length - 1;
+          return `<tr class="${item.group === '4B' ? 'row-4b' : ''}">
+            <td>
+              <div style="display: flex; gap: 2px;">
+                <button type="button" class="btn btn-ghost btn-icon" ${isFirst ? 'disabled' : ''} onclick="moveBudgetItem('${item.id}', -1)" aria-label="Đưa lên" title="Đưa lên">↑</button>
+                <button type="button" class="btn btn-ghost btn-icon" ${isLast ? 'disabled' : ''} onclick="moveBudgetItem('${item.id}', 1)" aria-label="Đưa xuống" title="Đưa xuống">↓</button>
+              </div>
+            </td>
+            <td>
+              <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'name', this.textContent)">${escapeHTML(item.name)}</strong>
+            </td>
+            <td>
+              <select class="select-ctrl" style="min-height: 36px; padding: 2px var(--space-md) 2px var(--space-xs);" aria-label="Nhóm chi phí" onchange="updateBudgetGroup('${item.id}', this.value)">
+                <option value="dot1" ${item.group === 'dot1' ? 'selected' : ''}>Đợt 1 · Đồng Tháp</option>
+                <option value="4B" ${item.group === '4B' ? 'selected' : ''}>Đợt 2 · Tiệc BMT</option>
+                <option value="dot2" ${item.group === 'dot2' ? 'selected' : ''}>Đợt 2 · Cư Kuin</option>
+                <option value="chung" ${item.group === 'chung' ? 'selected' : ''}>Chuẩn bị chung</option>
+              </select>
+            </td>
+            <td class="num">
+              <input type="number" class="input-inline input-num" min="0" step="100000" aria-label="Dự kiến ${escapeHTML(item.name)}" value="${p}" onchange="updateBudgetAmount('${item.id}', 'planned', this.value)">
+            </td>
+            <td class="num">
+              <input type="number" class="input-inline input-num" min="0" step="100000" aria-label="Đã chi ${escapeHTML(item.name)}" value="${d}" onchange="updateBudgetAmount('${item.id}', 'paid', this.value)">
+            </td>
+            <td class="num tabular" style="font-weight: 700;">${formatCompactVND(r)}</td>
+            <td>
+              <button type="button" class="status-badge ${statusClass(item.status)}" onclick="cycleBudgetStatus('${item.id}')">${statusText(item.status)}</button>
+            </td>
+            <td>
+              <span data-editable="true" contenteditable="true" spellcheck="false" oninput="updateBudgetField('${item.id}', 'note', this.textContent)">${escapeHTML(item.note)}</span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteBudgetItem('${item.id}', this)">Xoá</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      const tfPlanned = document.getElementById('tfoot-planned');
+      const tfPaid = document.getElementById('tfoot-paid');
+      const tfRem = document.getElementById('tfoot-rem');
+      const tfNote = document.getElementById('tfoot-note');
+      if (tfPlanned) tfPlanned.textContent = formatCompactVND(fPlanned);
+      if (tfPaid) tfPaid.textContent = formatCompactVND(fPaid);
+      if (tfRem) tfRem.textContent = formatCompactVND(Math.max(0, fPlanned - fPaid));
+      if (tfNote) tfNote.textContent = `${filtered.length} hạng mục hiển thị (${groupLabel(currentBudgetFilter === 'all' ? 'chung' : currentBudgetFilter).replace('Chuẩn bị chung', 'Tất cả nhóm')})`;
+
+      renderSection4B();
+    }
+
+    function updateTargetBudget(val) {
+      appState.targetBudget = Math.max(0, Number(val) || 0);
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function setBudgetFilter(filter) {
+      currentBudgetFilter = filter;
+      renderBudgetSection();
+    }
+
+    function updateBudgetField(id, field, value) {
+      const item = appState.budgetItems.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item[field] = value.trim();
+      if (item.group === '4B') renderSection4B();
+      schedulePersist();
+    }
+
+    function updateBudgetGroup(id, newGroup) {
+      const item = appState.budgetItems.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item.group = newGroup;
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function updateBudgetAmount(id, field, val) {
+      const item = appState.budgetItems.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item[field] = Math.max(0, Number(val) || 0);
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function cycleBudgetStatus(id) {
+      const item = appState.budgetItems.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item.status = cycleStatusValue(item.status);
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function moveBudgetItem(id, dir) {
+      const idx = appState.budgetItems.findIndex(function(x) { return x.id === id; });
+      if (idx < 0) return;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= appState.budgetItems.length) return;
+      const temp = appState.budgetItems[idx];
+      appState.budgetItems[idx] = appState.budgetItems[targetIdx];
+      appState.budgetItems[targetIdx] = temp;
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function deleteBudgetItem(id, btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Xác nhận?';
+        setTimeout(function() {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Xoá';
+          }
+        }, 3000);
+        return;
+      }
+      appState.budgetItems = appState.budgetItems.filter(function(x) { return x.id !== id; });
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    function addBudgetItem(ev) {
+      ev.preventDefault();
+      const nameEl = document.getElementById('new-b-name');
+      const groupEl = document.getElementById('new-b-group');
+      const plannedEl = document.getElementById('new-b-planned');
+      const paidEl = document.getElementById('new-b-paid');
+      const noteEl = document.getElementById('new-b-note');
+      const msgEl = document.getElementById('budget-msg');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) {
+        if (msgEl) {
+          msgEl.className = 'inline-msg';
+          msgEl.textContent = 'Vui lòng nhập tên hạng mục chi phí trước khi thêm.';
+        }
+        return;
+      }
+
+      const planned = Math.max(0, Number(plannedEl ? plannedEl.value : 0) || 0);
+      const paid = Math.max(0, Number(paidEl ? paidEl.value : 0) || 0);
+      const newItem = {
+        id: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: name,
+        group: groupEl ? groupEl.value : 'chung',
+        planned: planned,
+        paid: paid,
+        status: paid > 0 && paid >= planned && planned > 0 ? 'done' : (paid > 0 ? 'doing' : 'todo'),
+        note: noteEl ? noteEl.value.trim() : ''
+      };
+
+      appState.budgetItems.push(newItem);
+      if (nameEl) nameEl.value = '';
+      if (plannedEl) plannedEl.value = '0';
+      if (paidEl) paidEl.value = '0';
+      if (noteEl) noteEl.value = '';
+      if (msgEl) {
+        msgEl.className = 'inline-msg ok';
+        msgEl.textContent = `Đã thêm hạng mục "${name}" và cập nhật tổng ngân sách.`;
+      }
+      renderBudgetSection();
+      schedulePersist();
+    }
+
+    /* Interactive Task List with Drag-and-Drop + Up/Down + 3 Statuses */
+    function renderTasks() {
+      const total = appState.tasks.length;
+      let doneCount = 0;
+      let doingCount = 0;
+      let todoCount = 0;
+      appState.tasks.forEach(function(t) {
+        if (t.status === 'done') doneCount++;
+        else if (t.status === 'doing') doingCount++;
+        else todoCount++;
+      });
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const kpiProg = document.getElementById('kpi-progress-text');
+      const sumCounts = document.getElementById('task-summary-counts');
+      const sumPct = document.getElementById('task-summary-pct');
+      const progFill = document.getElementById('task-progress-fill');
+
+      if (kpiProg) kpiProg.textContent = `${doneCount} / ${total} công việc hoàn thành (${pct}%)`;
+      if (sumCounts) sumCounts.textContent = `${doneCount} hoàn thành · ${doingCount} đang làm · ${todoCount} chưa làm`;
+      if (sumPct) sumPct.textContent = `${pct}%`;
+      if (progFill) progFill.style.width = `${pct}%`;
+
+      document.querySelectorAll('[data-tphase]').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-tphase') === currentTaskPhase);
+      });
+      document.querySelectorAll('[data-tstatus]').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-tstatus') === currentTaskStatus);
+      });
+
+      const container = document.getElementById('task-list-container');
+      if (!container) return;
+
+      const kw = currentTaskSearch.trim().toLowerCase();
+      const filtered = appState.tasks.filter(function(t) {
+        const matchPhase = currentTaskPhase === 'all' || t.phase === currentTaskPhase;
+        const matchStatus = currentTaskStatus === 'all' || t.status === currentTaskStatus;
+        const matchKw = !kw ||
+          t.title.toLowerCase().includes(kw) ||
+          t.owner.toLowerCase().includes(kw) ||
+          t.note.toLowerCase().includes(kw) ||
+          t.due.toLowerCase().includes(kw);
+        return matchPhase && matchStatus && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <p style="margin: 0;">Chưa có công việc nào khớp với bộ lọc hiện tại.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearTaskFilters()">Hiển thị tất cả công việc</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(t) {
+        const idx = appState.tasks.findIndex(function(x) { return x.id === t.id; });
+        const isFirst = idx === 0;
+        const isLast = idx === appState.tasks.length - 1;
+        return `<div class="task-row"
+            data-id="${t.id}"
+            data-status="${t.status}"
+            draggable="true"
+            ondragstart="handleTaskDragStart(event, '${t.id}')"
+            ondragover="handleTaskDragOver(event)"
+            ondragleave="handleTaskDragLeave(event)"
+            ondrop="handleTaskDrop(event, '${t.id}')"
+            ondragend="handleTaskDragEnd(event)">
+          <div class="task-controls-left">
+            <span class="drag-handle" title="Kéo thả để đổi thứ tự" aria-label="Kéo thả công việc">⋮⋮</span>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <button type="button" class="btn btn-ghost btn-icon" style="min-height: 24px; min-width: 28px; padding: 0;" ${isFirst ? 'disabled' : ''} onclick="moveTask('${t.id}', -1)" aria-label="Đưa công việc lên" title="Đưa lên">↑</button>
+              <button type="button" class="btn btn-ghost btn-icon" style="min-height: 24px; min-width: 28px; padding: 0;" ${isLast ? 'disabled' : ''} onclick="moveTask('${t.id}', 1)" aria-label="Đưa công việc xuống" title="Đưa xuống">↓</button>
+            </div>
+          </div>
+
+          <div class="task-main">
+            <div class="task-top-line">
+              <span class="task-phase-tag">${phaseLabel(t.phase)}</span>
+              <span class="task-title-text" data-editable="true" contenteditable="true" spellcheck="false" oninput="updateTaskField('${t.id}', 'title', this.textContent)">${escapeHTML(t.title)}</span>
+            </div>
+            <div class="task-meta-line">
+              <span>Phụ trách: <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateTaskField('${t.id}', 'owner', this.textContent)">${escapeHTML(t.owner || 'Chưa phân công')}</strong></span>
+              <span>Mốc thời gian: <strong data-editable="true" contenteditable="true" spellcheck="false" oninput="updateTaskField('${t.id}', 'due', this.textContent)">${escapeHTML(t.due || 'Linh hoạt')}</strong></span>
+              <span>Ghi chú: <span data-editable="true" contenteditable="true" spellcheck="false" oninput="updateTaskField('${t.id}', 'note', this.textContent)">${escapeHTML(t.note || '—')}</span></span>
+            </div>
+          </div>
+
+          <div class="task-controls-right">
+            <select class="select-ctrl" style="min-height: 36px; width: auto; padding: 2px var(--space-lg) 2px var(--space-sm);" aria-label="Chọn trạng thái công việc" onchange="setTaskStatus('${t.id}', this.value)">
+              <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>Chưa làm</option>
+              <option value="doing" ${t.status === 'doing' ? 'selected' : ''}>Đang làm</option>
+              <option value="done" ${t.status === 'done' ? 'selected' : ''}>Hoàn thành</option>
+            </select>
+            <button type="button" class="status-badge ${statusClass(t.status)}" onclick="cycleTaskStatus('${t.id}')" title="Nhấp để chuyển nhanh trạng thái">${statusText(t.status)}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}', this)">Xoá</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function setTaskPhaseFilter(phase) {
+      currentTaskPhase = phase;
+      renderTasks();
+    }
+
+    function setTaskStatusFilter(st) {
+      currentTaskStatus = st;
+      renderTasks();
+    }
+
+    function setTaskSearch(val) {
+      currentTaskSearch = val;
+      renderTasks();
+    }
+
+    function clearTaskFilters() {
+      currentTaskPhase = 'all';
+      currentTaskStatus = 'all';
+      currentTaskSearch = '';
+      const searchEl = document.getElementById('task-search-input');
+      if (searchEl) searchEl.value = '';
+      renderTasks();
+    }
+
+    function updateTaskField(id, field, value) {
+      const task = appState.tasks.find(function(x) { return x.id === id; });
+      if (!task) return;
+      task[field] = value.trim();
+      schedulePersist();
+    }
+
+    function setTaskStatus(id, status) {
+      const task = appState.tasks.find(function(x) { return x.id === id; });
+      if (!task) return;
+      task.status = status;
+      renderTasks();
+      schedulePersist();
+    }
+
+    function cycleTaskStatus(id) {
+      const task = appState.tasks.find(function(x) { return x.id === id; });
+      if (!task) return;
+      task.status = cycleStatusValue(task.status);
+      renderTasks();
+      schedulePersist();
+    }
+
+    function moveTask(id, dir) {
+      const idx = appState.tasks.findIndex(function(x) { return x.id === id; });
+      if (idx < 0) return;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= appState.tasks.length) return;
+      const temp = appState.tasks[idx];
+      appState.tasks[idx] = appState.tasks[targetIdx];
+      appState.tasks[targetIdx] = temp;
+      renderTasks();
+      schedulePersist();
+    }
+
+    function deleteTask(id, btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Xác nhận?';
+        setTimeout(function() {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Xoá';
+          }
+        }, 3000);
+        return;
+      }
+      appState.tasks = appState.tasks.filter(function(x) { return x.id !== id; });
+      renderTasks();
+      schedulePersist();
+    }
+
+    function addTask(ev) {
+      ev.preventDefault();
+      const titleEl = document.getElementById('new-t-title');
+      const phaseEl = document.getElementById('new-t-phase');
+      const ownerEl = document.getElementById('new-t-owner');
+      const dueEl = document.getElementById('new-t-due');
+      const statusEl = document.getElementById('new-t-status');
+      const noteEl = document.getElementById('new-t-note');
+      const msgEl = document.getElementById('task-msg');
+
+      const title = titleEl ? titleEl.value.trim() : '';
+      if (!title) {
+        if (msgEl) {
+          msgEl.className = 'inline-msg';
+          msgEl.textContent = 'Vui lòng nhập tên công việc mới.';
+        }
+        return;
+      }
+
+      const newTask = {
+        id: 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        title: title,
+        phase: phaseEl ? phaseEl.value : 'dot1',
+        owner: ownerEl ? ownerEl.value.trim() : '2 vợ chồng',
+        due: dueEl ? dueEl.value.trim() : 'Chưa chốt',
+        status: statusEl ? statusEl.value : 'todo',
+        note: noteEl ? noteEl.value.trim() : ''
+      };
+
+      appState.tasks.unshift(newTask);
+      if (titleEl) titleEl.value = '';
+      if (ownerEl) ownerEl.value = '';
+      if (dueEl) dueEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (msgEl) {
+        msgEl.className = 'inline-msg ok';
+        msgEl.textContent = `Đã thêm công việc "${title}" vào danh sách.`;
+      }
+      renderTasks();
+      schedulePersist();
+    }
+
+    /* Drag & Drop Handlers */
+    function handleTaskDragStart(ev, id) {
+      if (ev.target && ev.target.closest && ev.target.closest('[contenteditable="true"], select, input, button')) {
+        ev.preventDefault();
+        return;
+      }
+      draggedTaskId = id;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.effectAllowed = 'move';
+        ev.dataTransfer.setData('text/plain', id);
+      }
+      const row = ev.currentTarget;
+      if (row) row.classList.add('dragging');
+    }
+
+    function handleTaskDragOver(ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+      const row = ev.currentTarget;
+      if (row && row.dataset.id !== draggedTaskId) {
+        row.classList.add('drag-over');
+      }
+    }
+
+    function handleTaskDragLeave(ev) {
+      const row = ev.currentTarget;
+      if (row) row.classList.remove('drag-over');
+    }
+
+    function handleTaskDrop(ev, targetId) {
+      ev.preventDefault();
+      const row = ev.currentTarget;
+      if (row) row.classList.remove('drag-over');
+      const sourceId = draggedTaskId || (ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : null);
+      if (!sourceId || sourceId === targetId) return;
+
+      const fromIdx = appState.tasks.findIndex(function(x) { return x.id === sourceId; });
+      const toIdx = appState.tasks.findIndex(function(x) { return x.id === targetId; });
+      if (fromIdx < 0 || toIdx < 0) return;
+
+      const moved = appState.tasks.splice(fromIdx, 1)[0];
+      appState.tasks.splice(toIdx, 0, moved);
+      draggedTaskId = null;
+      renderTasks();
+      schedulePersist();
+    }
+
+    function handleTaskDragEnd(ev) {
+      draggedTaskId = null;
+      document.querySelectorAll('.task-row').forEach(function(r) {
+        r.classList.remove('dragging', 'drag-over');
+      });
+    }
+
+    /* Reset & Export */
+    function resetAllData(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Bấm lại để xác nhận khôi phục';
+        setTimeout(function() {
+          if (btn && btn.isConnected) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Khôi phục dữ liệu gốc';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Khôi phục dữ liệu gốc';
+      }
+      appState = cloneData(DEFAULT_STATE);
+      renderAll();
+      persistState();
+    }
+
+    function exportPlanText() {
+      const lines = [];
+      lines.push(appState.texts.mainTitle);
+      lines.push(appState.texts.subtitle);
+      lines.push('');
+      lines.push('=== ĐỢT 1: ' + appState.texts.p1Title + ' ===');
+      lines.push('Thời gian: ' + appState.texts.p1Date + ' | ' + appState.texts.p1Time);
+      lines.push('Di chuyển: ' + appState.texts.p1Transport);
+      lines.push('Lưu trú: ' + appState.texts.p1Hotel);
+      lines.push('Đoàn nhà trai: ' + appState.texts.p1Delegation);
+      lines.push('6 Mâm tráp: ' + appState.traps.map(function(t, i) { return (i + 1) + '. ' + t; }).join('; '));
+      lines.push('Sính lễ vàng: ' + appState.texts.p1Gold);
+      lines.push('Tiền nạp tài: ' + appState.texts.p1NapTai + ' | Tiền phụ cỗ: ' + appState.texts.p1PhuCo);
+      lines.push('Sau lễ: ' + appState.texts.p1After);
+      lines.push('');
+      lines.push('=== ĐỢT 2: ' + appState.texts.p2Title + ' ===');
+      lines.push('Thời gian: ' + appState.texts.p2Date + ' | ' + appState.texts.p2Time);
+      lines.push('Di chuyển họ nhà gái: ' + appState.texts.p2Transport);
+      lines.push('Địa điểm: ' + appState.texts.p2Venues);
+      lines.push('Buổi sáng: ' + appState.texts.p2Morning);
+      lines.push('Buổi trưa: ' + appState.texts.p2Noon);
+      lines.push('');
+      lines.push('=== CHI PHÍ NGÂN SÁCH ===');
+      let totalAll = 0;
+      let totalDot1 = 0;
+      let totalDot2 = 0;
+      appState.budgetItems.forEach(function(b) {
+        const p = Number(b.planned) || 0;
+        totalAll += p;
+        if (b.group === 'dot1') totalDot1 += p;
+        if (b.group === 'dot2' || b.group === '4B') totalDot2 += p;
+        lines.push(`- [${groupLabel(b.group)}] ${b.name}: Dự kiến ${formatVND(p)} | Đã chi ${formatVND(b.paid)} | ${statusText(b.status)} (${b.note})`);
+      });
+      lines.push('Tổng Đợt 1: ' + formatVND(totalDot1));
+      lines.push('Tổng Đợt 2: ' + formatVND(totalDot2));
+      lines.push('Tổng toàn kế hoạch: ' + formatVND(totalAll));
+      lines.push('');
+      lines.push('=== DANH SÁCH CÔNG VIỆC ===');
+      appState.tasks.forEach(function(t, idx) {
+        lines.push(`${idx + 1}. [${statusText(t.status)}] [${phaseLabel(t.phase)}] ${t.title} — Phụ trách: ${t.owner} — Mốc: ${t.due} (${t.note})`);
+      });
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ke-hoach-cuoi-hieu-tuyen.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ke-hoach-cuoi-hieu-tuyen.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderAll() {
+      hydrateStaticEditables();
+      renderTraps();
+      renderBudgetSection();
+      renderTasks();
+    }
+
+    async function initApp() {
+      let loadedSavedState = null;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          loadedSavedState = await window.notebookAppApi.getAppState();
+        }
+        if (!loadedSavedState) {
+          const localSaved = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (localSaved) loadedSavedState = JSON.parse(localSaved);
+        }
+
+        if (typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          weddingDatabase = firebase.database();
+          weddingDatabaseRef = weddingDatabase.ref('weddingPlan/hieu-tuyen');
+
+          weddingDatabaseRef.on('value', function(snapshot) {
+            const remoteState = snapshot.val();
+            if (!remoteState) {
+              weddingDatabaseRef.set(appState);
+              setSaveStatus('Đã tạo dữ liệu chung', false);
+              return;
+            }
+
+            applyingRemoteState = true;
+            appState = cloneData(remoteState);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+            renderAll();
+            applyingRemoteState = false;
+            setSaveStatus('Đã đồng bộ realtime', false);
+          }, function(error) {
+            setSaveStatus('Không kết nối được Firebase', false);
+            console.error(error);
+          });
+        }
+
+        if (loadedSavedState && typeof loadedSavedState === 'object') {
+          if (!weddingDatabaseRef) {
+            if (loadedSavedState.texts) appState.texts = Object.assign({}, DEFAULT_STATE.texts, loadedSavedState.texts);
+            if (Array.isArray(loadedSavedState.traps) && loadedSavedState.traps.length > 0) appState.traps = loadedSavedState.traps;
+            if (typeof loadedSavedState.targetBudget === 'number') appState.targetBudget = loadedSavedState.targetBudget;
+            if (Array.isArray(loadedSavedState.budgetItems)) appState.budgetItems = loadedSavedState.budgetItems;
+            if (Array.isArray(loadedSavedState.tasks)) appState.tasks = loadedSavedState.tasks;
+          }
+        }
+      } catch (err) {
+        setSaveStatus('Đang dùng dữ liệu trang', false);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

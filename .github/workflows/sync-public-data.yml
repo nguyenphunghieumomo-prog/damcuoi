@@ -1,0 +1,46 @@
+name: Sync public wedding plan data
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-public-wedding-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch latest public plan from Firebase
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          curl --fail --silent --show-error --location --max-time 30 \
+            'https://damcuoi-1b2ea-default-rtdb.asia-southeast1.firebasedatabase.app/weddingPlan/hieu-tuyen.json' \
+            | jq -S 'if type == "object" then . else error("Expected a plan object from Firebase") end' \
+            > data/wedding-plan.json
+
+      - name: Commit changed plan data
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/wedding-plan.json; then
+            echo 'Public plan data has not changed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/wedding-plan.json
+          git commit -m 'Sync public wedding plan data'
+          git push origin HEAD:main
