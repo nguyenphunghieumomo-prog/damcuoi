@@ -959,7 +959,8 @@
 
     <div class="edit-hint-bar">
       <span><strong>Chỉnh sửa trực tiếp:</strong> Nhấp vào bất kỳ dòng chữ nào có gạch chân nét đứt (tên lễ, lịch trình, thành viên, mâm tráp, sính lễ, tên việc…) để sửa trực tiếp trên trang.</span>
-      <span class="save-status" id="save-status">Đã sẵn sàng · Tự động lưu</span>
+      <span class="save-status" id="save-status">Đã sẵn sàng · Chưa có thay đổi</span>
+      <button type="button" class="btn btn-primary" id="save-changes-btn" onclick="saveChanges()" disabled>Lưu thay đổi</button>
     </div>
 
     <!-- KPI SUMMARY STRIP -->
@@ -1632,6 +1633,8 @@
     let currentTaskSearch = '';
     let draggedTaskId = null;
     let saveTimer = null;
+    let hasUnsavedChanges = false;
+    let editRevision = 0;
 
     function cloneData(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -1719,29 +1722,50 @@
       el.style.color = isSaving ? 'var(--warning)' : 'var(--positive)';
     }
 
+    function updateSaveControls() {
+      const button = document.getElementById('save-changes-btn');
+      if (button) button.disabled = !hasUnsavedChanges;
+      if (hasUnsavedChanges) setSaveStatus('Có thay đổi chưa lưu', true);
+    }
+
     async function persistState() {
+      if (!hasUnsavedChanges) return;
+      const revision = editRevision;
+      const stateToSave = cloneData(appState);
+      const button = document.getElementById('save-changes-btn');
+      if (button) button.disabled = true;
       setSaveStatus('Đang lưu thay đổi…', true);
       try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stateToSave));
 
         if (weddingDatabaseRef) {
-          await weddingDatabaseRef.set(appState);
+          await weddingDatabaseRef.set(stateToSave);
         }
 
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-          await window.notebookAppApi.setAppState(appState);
+          await window.notebookAppApi.setAppState(stateToSave);
         }
-        setSaveStatus('Đã tự động lưu & đồng bộ', false);
+        if (revision === editRevision) {
+          hasUnsavedChanges = false;
+          if (button) button.disabled = true;
+          setSaveStatus('Đã lưu & đồng bộ', false);
+        } else {
+          updateSaveControls();
+        }
       } catch (err) {
+        if (button) button.disabled = false;
         setSaveStatus('Đã lưu máy · Chưa đồng bộ được', false);
       }
     }
 
+    function saveChanges() {
+      persistState();
+    }
+
     function schedulePersist() {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(function() {
-        persistState();
-      }, 220);
+      editRevision++;
+      hasUnsavedChanges = true;
+      updateSaveControls();
     }
 
     /* Inline editable text binding */
@@ -2467,6 +2491,11 @@
               return;
             }
 
+            if (hasUnsavedChanges) {
+              setSaveStatus('Có thay đổi chưa lưu · hãy lưu trước khi nhận dữ liệu mới', true);
+              return;
+            }
+
             applyingRemoteState = true;
             appState = cloneData(remoteState);
             const migratedLabels = removeLegacySection4BLabels(appState);
@@ -2514,6 +2543,12 @@
         }
       }, 0);
     }, true);
+
+    window.addEventListener('beforeunload', function(event) {
+      if (!hasUnsavedChanges) return;
+      event.preventDefault();
+      event.returnValue = '';
+    });
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
