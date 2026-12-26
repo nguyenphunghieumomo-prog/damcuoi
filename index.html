@@ -2414,6 +2414,27 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function renderAll() {
+      if (document.activeElement && document.activeElement.isContentEditable) {
+        pendingRemoteRender = true;
+        return;
+      }
+      hydrateStaticEditables();
+      renderTraps();
+      renderBudgetSection();
+      renderTasks();
+    }
+
+    async function initApp() {
+      let loadedSavedState = null;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          loadedSavedState = await window.notebookAppApi.getAppState();
+        }
         if (!loadedSavedState) {
           const localSaved = localStorage.getItem(LOCAL_STORAGE_KEY);
           if (localSaved) loadedSavedState = JSON.parse(localSaved);
