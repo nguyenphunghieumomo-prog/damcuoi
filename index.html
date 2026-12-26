@@ -1370,7 +1370,24 @@
   </main>
 
   <api-shim></api-shim>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBumOflmnQMSPNofsoTKuDfZ0Ulatw3vmY",
+      authDomain: "damcuoi-1b2ea.firebaseapp.com",
+      databaseURL: "https://damcuoi-1b2ea-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "damcuoi-1b2ea",
+      storageBucket: "damcuoi-1b2ea.firebasestorage.app",
+      messagingSenderId: "54696299250",
+      appId: "1:54696299250:web:a549d8774efbbf09a41e6b",
+      measurementId: "G-BTHSELFTLE"
+    };
+
+    let weddingDatabase = null;
+    let weddingDatabaseRef = null;
+    let applyingRemoteState = false;
+
     const DEFAULT_STATE = {
       texts: {
         kicker: `ĐẮK LẮK — ĐỒNG THÁP · SỔ TAY KẾ HOẠCH CƯỚI HỎI HAI ĐỢT`,
@@ -1669,12 +1686,17 @@
       setSaveStatus('Đang lưu thay đổi…', true);
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+
+        if (weddingDatabaseRef) {
+          await weddingDatabaseRef.set(appState);
+        }
+
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
           await window.notebookAppApi.setAppState(appState);
         }
-        setSaveStatus('Đã tự động lưu', false);
+        setSaveStatus('Đã tự động lưu & đồng bộ', false);
       } catch (err) {
-        setSaveStatus('Không thể lưu · Thử tải lại trang', false);
+        setSaveStatus('Đã lưu máy · Chưa đồng bộ được', false);
       }
     }
 
@@ -2407,17 +2429,45 @@
         }
         if (!loadedSavedState) {
           const localSaved = localStorage.getItem(LOCAL_STORAGE_KEY);
-          if (localSaved) loadedSaved = JSON.parse(localSaved);
+          if (localSaved) loadedSavedState = JSON.parse(localSaved);
         }
+
+        if (typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          weddingDatabase = firebase.database();
+          weddingDatabaseRef = weddingDatabase.ref('weddingPlan/hieu-tuyen');
+
+          weddingDatabaseRef.on('value', function(snapshot) {
+            const remoteState = snapshot.val();
+            if (!remoteState) {
+              weddingDatabaseRef.set(appState);
+              setSaveStatus('Đã tạo dữ liệu chung', false);
+              return;
+            }
+
+            applyingRemoteState = true;
+            appState = cloneData(remoteState);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+            renderAll();
+            applyingRemoteState = false;
+            setSaveStatus('Đã đồng bộ realtime', false);
+          }, function(error) {
+            setSaveStatus('Không kết nối được Firebase', false);
+            console.error(error);
+          });
+        }
+
         if (loadedSavedState && typeof loadedSavedState === 'object') {
-          if (loadedSavedState.texts) appState.texts = Object.assign({}, DEFAULT_STATE.texts, loadedSavedState.texts);
-          if (Array.isArray(loadedSavedState.traps) && loadedSavedState.traps.length > 0) appState.traps = loadedSavedState.traps;
-          if (typeof loadedSavedState.targetBudget === 'number') appState.targetBudget = loadedSavedState.targetBudget;
-          if (Array.isArray(loadedSavedState.budgetItems)) appState.budgetItems = loadedSavedState.budgetItems;
-          if (Array.isArray(loadedSavedState.tasks)) appState.tasks = loadedSavedState.tasks;
+          if (!weddingDatabaseRef) {
+            if (loadedSavedState.texts) appState.texts = Object.assign({}, DEFAULT_STATE.texts, loadedSavedState.texts);
+            if (Array.isArray(loadedSavedState.traps) && loadedSavedState.traps.length > 0) appState.traps = loadedSavedState.traps;
+            if (typeof loadedSavedState.targetBudget === 'number') appState.targetBudget = loadedSavedState.targetBudget;
+            if (Array.isArray(loadedSavedState.budgetItems)) appState.budgetItems = loadedSavedState.budgetItems;
+            if (Array.isArray(loadedSavedState.tasks)) appState.tasks = loadedSavedState.tasks;
+          }
         }
       } catch (err) {
-        // Nếu dữ liệu lưu bị lỗi, giữ dữ liệu mặc định để trang vẫn hoạt động.
+        setSaveStatus('Đang dùng dữ liệu trang', false);
       }
 
       renderAll();
