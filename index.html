@@ -1181,15 +1181,15 @@
 
       <div>
         <div class="alloc-track" aria-label="Tỷ trọng phân bổ ngân sách theo nhóm">
+          <div class="alloc-seg seg-2" id="seg-damngo" style="width: 0%;"></div>
           <div class="alloc-seg seg-1" id="seg-dot1" style="width: 0%;"></div>
-          <div class="alloc-seg seg-2" id="seg-4b" style="width: 0%;"></div>
           <div class="alloc-seg seg-3" id="seg-dot2" style="width: 0%;"></div>
           <div class="alloc-seg seg-4" id="seg-chung" style="width: 0%;"></div>
         </div>
         <div class="alloc-legend" style="margin-top: var(--space-xs);">
+          <span><span class="legend-dot" style="background-color: var(--data-3);"></span>Dạm ngõ (<strong id="leg-damngo" class="tabular">0 ₫</strong>)</span>
           <span><span class="legend-dot" style="background-color: var(--data-1);"></span>Đợt 1 · Đồng Tháp (<strong id="leg-dot1" class="tabular">0 ₫</strong>)</span>
-          <span><span class="legend-dot" style="background-color: var(--data-3);"></span>Đợt 2 · Tiệc BMT (<strong id="leg-4b" class="tabular">0 ₫</strong>)</span>
-          <span><span class="legend-dot" style="background-color: var(--data-2);"></span>Đợt 2 · Gia tiên Cư Kuin (<strong id="leg-dot2" class="tabular">0 ₫</strong>)</span>
+          <span><span class="legend-dot" style="background-color: var(--data-2);"></span>Đợt 2 · Đắk Lắk (<strong id="leg-dot2" class="tabular">0 ₫</strong>)</span>
           <span><span class="legend-dot" style="background-color: var(--data-4);"></span>Chuẩn bị chung &amp; Phát sinh (<strong id="leg-chung" class="tabular">0 ₫</strong>)</span>
         </div>
       </div>
@@ -1197,9 +1197,9 @@
       <div class="toolbar-row">
         <div class="filter-pills" role="group" aria-label="Lọc bảng ngân sách theo nhóm">
           <button type="button" class="pill-btn active" data-bfilter="all" onclick="setBudgetFilter('all')">Tất cả</button>
-          <button type="button" class="pill-btn" data-bfilter="dot1" onclick="setBudgetFilter('dot1')">Đợt 1 · Đồng Tháp</button>
-          <button type="button" class="pill-btn" data-bfilter="4B" onclick="setBudgetFilter('4B')">Đợt 2 · Tiệc BMT</button>
-          <button type="button" class="pill-btn" data-bfilter="dot2" onclick="setBudgetFilter('dot2')">Đợt 2 · Cư Kuin</button>
+          <button type="button" class="pill-btn" data-bfilter="damngo" onclick="setBudgetFilter('damngo')">Dạm ngõ</button>
+          <button type="button" class="pill-btn" data-bfilter="dot1" onclick="setBudgetFilter('dot1')">Đợt 1 · 16/01/2027 DL – 09/12/2026 ÂL</button>
+          <button type="button" class="pill-btn" data-bfilter="dot2" onclick="setBudgetFilter('dot2')">Đợt 2 · 21/02/2027 DL – 16/01/2027 ÂL</button>
           <button type="button" class="pill-btn" data-bfilter="chung" onclick="setBudgetFilter('chung')">Chuẩn bị chung</button>
         </div>
       </div>
@@ -1243,9 +1243,9 @@
         <div class="field">
           <label for="new-b-group">Thuộc nhóm</label>
           <select id="new-b-group" class="select-ctrl">
-            <option value="dot1">Đợt 1 · Đồng Tháp</option>
-              <option value="4B">Đợt 2 · Tiệc BMT</option>
-            <option value="dot2">Đợt 2 · Cư Kuin</option>
+            <option value="damngo">Dạm ngõ</option>
+            <option value="dot1">Đợt 1 · 16/01/2027 DL – 09/12/2026 ÂL</option>
+            <option value="dot2">Đợt 2 · 21/02/2027 DL – 16/01/2027 ÂL</option>
             <option value="chung">Chuẩn bị chung</option>
           </select>
         </div>
@@ -1673,9 +1673,9 @@
     }
 
     function groupLabel(group) {
-      if (group === 'dot1') return 'Đợt 1 · Đồng Tháp';
-      if (group === '4B') return 'Đợt 2 · Tiệc BMT';
-      if (group === 'dot2') return 'Đợt 2 · Cư Kuin';
+      if (group === 'damngo') return 'Dạm ngõ';
+      if (group === 'dot1') return 'Đợt 1 · 16/01/2027 DL – 09/12/2026 ÂL';
+      if (group === '4B' || group === 'dot2') return 'Đợt 2 · 21/02/2027 DL – 16/01/2027 ÂL';
       return 'Chuẩn bị chung';
     }
 
@@ -1813,15 +1813,16 @@
       // Compute totals across ALL items
       let allPlanned = 0;
       let allPaid = 0;
-      const byGroup = { dot1: 0, '4B': 0, dot2: 0, chung: 0 };
+      const byGroup = { damngo: 0, dot1: 0, dot2: 0, chung: 0 };
 
       appState.budgetItems.forEach(function(item) {
         const p = Math.max(0, Number(item.planned) || 0);
         const d = Math.max(0, Number(item.paid) || 0);
         allPlanned += p;
         allPaid += d;
-        if (byGroup[item.group] !== undefined) {
-          byGroup[item.group] += p;
+        const group = item.group === '4B' ? 'dot2' : item.group;
+        if (byGroup[group] !== undefined) {
+          byGroup[group] += p;
         } else {
           byGroup.chung += p;
         }
@@ -1865,8 +1866,8 @@
         if (s) s.style.width = ((val / base) * 100).toFixed(2) + '%';
         if (l) l.textContent = formatCompactVND(val);
       };
+      setSeg('seg-damngo', byGroup.damngo, 'leg-damngo');
       setSeg('seg-dot1', byGroup.dot1, 'leg-dot1');
-      setSeg('seg-4b', byGroup['4B'], 'leg-4b');
       setSeg('seg-dot2', byGroup.dot2, 'leg-dot2');
       setSeg('seg-chung', byGroup.chung, 'leg-chung');
 
@@ -1880,7 +1881,9 @@
       if (!tbody) return;
 
       const filtered = appState.budgetItems.filter(function(item) {
-        return currentBudgetFilter === 'all' || item.group === currentBudgetFilter;
+        if (currentBudgetFilter === 'all') return true;
+        if (currentBudgetFilter === 'dot2') return item.group === 'dot2' || item.group === '4B';
+        return item.group === currentBudgetFilter;
       });
 
       let fPlanned = 0;
@@ -1893,6 +1896,7 @@
           const p = Math.max(0, Number(item.planned) || 0);
           const d = Math.max(0, Number(item.paid) || 0);
           const r = Math.max(0, p - d);
+          const displayGroup = item.group === '4B' ? 'dot2' : item.group;
           fPlanned += p;
           fPaid += d;
           const idx = appState.budgetItems.findIndex(function(x) { return x.id === item.id; });
@@ -1910,9 +1914,9 @@
             </td>
             <td>
               <select class="select-ctrl" style="min-height: 36px; padding: 2px var(--space-md) 2px var(--space-xs);" aria-label="Nhóm chi phí" onchange="updateBudgetGroup('${item.id}', this.value)">
-                <option value="dot1" ${item.group === 'dot1' ? 'selected' : ''}>Đợt 1 · Đồng Tháp</option>
-                <option value="4B" ${item.group === '4B' ? 'selected' : ''}>Đợt 2 · Tiệc BMT</option>
-                <option value="dot2" ${item.group === 'dot2' ? 'selected' : ''}>Đợt 2 · Cư Kuin</option>
+                <option value="damngo" ${displayGroup === 'damngo' ? 'selected' : ''}>Dạm ngõ</option>
+                <option value="dot1" ${displayGroup === 'dot1' ? 'selected' : ''}>Đợt 1 · 16/01/2027 DL – 09/12/2026 ÂL</option>
+                <option value="dot2" ${displayGroup === 'dot2' ? 'selected' : ''}>Đợt 2 · 21/02/2027 DL – 16/01/2027 ÂL</option>
                 <option value="chung" ${item.group === 'chung' ? 'selected' : ''}>Chuẩn bị chung</option>
               </select>
             </td>
