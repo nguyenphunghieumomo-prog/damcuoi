@@ -1411,6 +1411,7 @@
     let weddingDatabase = null;
     let weddingDatabaseRef = null;
     let applyingRemoteState = false;
+    let pendingRemoteRender = false;
 
     const DEFAULT_STATE = {
       texts: {
@@ -2009,7 +2010,6 @@
       const item = appState.budgetItems.find(function(x) { return x.id === id; });
       if (!item) return;
       item[field] = value.trim();
-      if (item.group === '4B') renderSection4B();
       schedulePersist();
     }
 
@@ -2500,7 +2500,11 @@
             appState = cloneData(remoteState);
             const migratedLabels = removeLegacySection4BLabels(appState);
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-            renderAll();
+            if (document.activeElement && document.activeElement.isContentEditable) {
+              pendingRemoteRender = true;
+            } else {
+              renderAll();
+            }
             applyingRemoteState = false;
             setSaveStatus('Đã đồng bộ realtime', false);
             if (migratedLabels) schedulePersist();
@@ -2529,6 +2533,16 @@
         window.notebookAppApi.notifyAppReady();
       }
     }
+
+    document.addEventListener('focusout', function(event) {
+      if (!event.target || !event.target.isContentEditable) return;
+      window.setTimeout(function() {
+        if (pendingRemoteRender && !(document.activeElement && document.activeElement.isContentEditable)) {
+          pendingRemoteRender = false;
+          renderAll();
+        }
+      }, 0);
+    }, true);
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
