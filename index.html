@@ -1612,10 +1612,14 @@
       const elements = document.querySelectorAll('main :is(h1, h2, h3, h4, p, span, strong, em, li, label, small, figcaption)');
       let fieldIndex = 0;
       elements.forEach(function(el) {
-        if (el.closest('button, a, input, select, textarea, [contenteditable="true"], [data-editable="true"], script, style')) return;
+        if (el.id || el.closest('button, a, input, select, textarea, [contenteditable="true"], [data-editable="true"], #task-list-container, #budget-tbody, #trap-list-container, script, style')) return;
         if (!el.textContent.trim() || el.children.length > 0) return;
+        const key = 'customText' + fieldIndex++;
+        const originalText = el.textContent.trim();
+        if (DEFAULT_STATE.texts[key] === undefined) DEFAULT_STATE.texts[key] = originalText;
+        if (appState.texts[key] === undefined) appState.texts[key] = originalText;
         el.setAttribute('data-editable', 'true');
-        el.setAttribute('data-field', 'customText' + fieldIndex++);
+        el.setAttribute('data-field', key);
       });
     }
 
